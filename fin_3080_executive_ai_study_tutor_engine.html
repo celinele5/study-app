@@ -1,0 +1,3229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIN 3080 — Business Finance Study &amp; Tutor Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ghibli: {
+              cream: '#FAF6EE',
+              paper: '#FFFDF8',
+              sand: '#F2EAD9',
+              border: '#DDD3BE',
+              moss: '#4A7C59',
+              forest: '#335C41',
+              sky: '#5C8EAD',
+              terracotta: '#C86D51',
+              honey: '#D49A42',
+              bark: '#2F362B',
+              muted: '#666E5E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FAF6EE;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(168, 206, 179, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(167, 208, 228, 0.28), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(235, 205, 162, 0.24), transparent 46%);
+      color: #2F362B;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Soft Meadow Scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F2EAD9; }
+    ::-webkit-scrollbar-thumb { background: #B8C4AE; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #8FA382; }
+
+    /* Studio Ghibli Storybook Parchment Cards */
+    .tuide-card {
+      background-color: rgba(255, 253, 248, 0.94);
+      border: 1px solid #DDD3BE;
+      box-shadow: 0 8px 24px -8px rgba(74, 92, 68, 0.12), 0 1px 3px rgba(74, 92, 68, 0.05);
+    }
+
+    .chrome-text {
+      color: #2D4A36;
+    }
+
+    .tuide-btn-primary {
+      background-color: #4A7C59;
+      color: #FFFDF8;
+      font-weight: 600;
+      border: 1px solid #3B6648;
+      box-shadow: 0 2px 6px rgba(51, 92, 65, 0.18);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .tuide-btn-primary:hover {
+      background-color: #3D694A;
+    }
+    .tuide-btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .tuide-btn-secondary {
+      background-color: #F6EFE0;
+      color: #2F362B;
+      border: 1px solid #D8CCB4;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .tuide-btn-secondary:hover {
+      background-color: #EDE2CC;
+      border-color: #9FB396;
+    }
+
+    /* TI BA-II Plus Warm Wood & Cream Keys */
+    .baii-key {
+      transition: background-color 0.1s ease, border-color 0.1s ease, transform 0.08s ease;
+    }
+    .baii-key:active {
+      transform: translateY(1px);
+    }
+    .baii-key-highlight {
+      outline: 2px solid #4A7C59;
+      outline-offset: 1px;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-gentle-float {
+      animation: gentleFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseSubtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .animate-pulse-subtle { animation: pulseSubtle 1.8s infinite; }
+
+    @keyframes popoverEnter {
+      from { opacity: 0; transform: translateY(4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tuide-popover-enter {
+      animation: popoverEnter 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#CFE3C8] selection:text-[#2F362B]">
+
+  <!-- Top Ghibli Storybook Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#FAF6EE]/95 backdrop-blur-md border-b border-[#DDD3BE] px-4 sm:px-6 py-3">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl border border-[#D8CCB4] bg-[#F6EFE0] text-[#2F362B] hover:border-[#4A7C59]" aria-label="Toggle Curriculum Drawer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="w-10 h-10 rounded-2xl bg-[#E7F0E3] border border-[#B9CEB3] flex items-center justify-center shadow-sm">
+          <span class="font-display font-bold text-[#335C41] text-sm">3080</span>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-[#2D4A36]">FIN 3080 • Meadow Study Atelier</h1>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#EBF2E8] text-[#3B6648] border border-[#C5D8BE]">
+              <span>Prof. Albert Choi</span>
+              <span class="hidden md:inline text-[#666E5E]">• UC Lindner</span>
+            </span>
+          </div>
+          <p class="text-xs text-[#666E5E]">Cozy Quantitative Mastery &amp; Socratic Defense</p>
+        </div>
+      </div>
+
+      <!-- Global Mastery, Pomodoro & Blind Box HUD -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- Pomodoro Focus & Blind Box Timer Widget -->
+        <div class="relative" id="studyTimerWrapper">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFDF8] border border-[#D4C7AE] shadow-sm hover:border-[#4A7C59] transition">
+            <button onclick="toggleStudyTimer()" id="studyTimerPlayBtn" class="w-7 h-7 rounded-lg bg-[#E7F0E3] hover:bg-[#D7E7D1] border border-[#B7CCB0] text-[#335C41] flex items-center justify-center text-[11px] font-bold transition" title="Start / Pause Pomodoro">
+              ▶
+            </button>
+            <button onclick="toggleTimerPopover()" class="text-left focus:outline-none" title="Open Pomodoro & Blind Box Settings">
+              <div class="flex items-center gap-1.5">
+                <span id="studyTimerModeLabel" class="text-[10px] uppercase tracking-wider text-[#4A7C59] font-semibold">POMODORO</span>
+                <span id="studyTimerStatusDot" class="w-1.5 h-1.5 rounded-full bg-[#A89E8A]"></span>
+              </div>
+              <div id="studyTimerDisplay" class="font-mono text-xs sm:text-sm font-bold text-[#2F362B] tabular-nums tracking-tight">25:00</div>
+            </button>
+            <button onclick="resetStudyTimer()" class="p-1 text-[#666E5E] hover:text-[#C86D51] text-xs transition" title="Reset Pomodoro">
+              ↺
+            </button>
+            <button onclick="openBlindBoxShelf()" class="ml-1 pl-2 border-l border-[#E2D8C3] flex items-center gap-1 text-xs font-semibold text-[#C86D51] hover:text-[#A95339]" title="View Your Blind Box Treats & Rewards">
+              <span>🎁</span>
+              <span id="blindBoxCountBadge" class="font-mono text-[11px] tabular-nums">0</span>
+            </button>
+          </div>
+
+          <!-- Pomodoro & Blind Box Configuration Popover -->
+          <div id="studyTimerPopover" class="hidden absolute right-0 mt-2 w-80 rounded-2xl bg-[#FFFDF8] border border-[#D4C7AE] shadow-xl p-4 z-50 space-y-3.5 tuide-popover-enter">
+            <div class="flex items-center justify-between border-b border-[#EAE0CC] pb-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">🍃</span>
+                <span class="font-display text-xs font-bold text-[#2D4A36]">Pomodoro &amp; Blind Box Focus</span>
+              </div>
+              <button onclick="toggleTimerPopover(false)" class="text-[#666E5E] hover:text-[#2F362B] text-xs">✕</button>
+            </div>
+
+            <p class="text-[11px] text-[#5C6454] leading-relaxed">
+              Complete a full focus session without giving up to unlock a cozy <strong>Ghibli Blind Box</strong> (boba run, pastry break, soot-sprite charm, &amp; more)!
+            </p>
+
+            <!-- Phase Switcher: Focus vs Cozy Break -->
+            <div class="grid grid-cols-2 gap-1.5 bg-[#F2EAD9] p-1 rounded-xl border border-[#DFD4BC]">
+              <button onclick="setTimerPhase('focus')" id="timerPhaseBtn-focus" class="py-1.5 rounded-lg text-[11px] font-semibold bg-[#4A7C59] text-[#FFFDF8] transition">
+                Focus Session
+              </button>
+              <button onclick="setTimerPhase('break')" id="timerPhaseBtn-break" class="py-1.5 rounded-lg text-[11px] font-semibold text-[#5C6454] hover:text-[#2F362B] transition">
+                Cozy Break (5m)
+              </button>
+            </div>
+
+            <!-- Focus Target Presets -->
+            <div id="countdownPresetPanel" class="space-y-2.5">
+              <div class="text-[10px] uppercase tracking-wider font-semibold text-[#666E5E]">Target Focus Minutes</div>
+              <div class="grid grid-cols-4 gap-1.5 font-mono text-xs">
+                <button onclick="setPomodoroTarget(15)" class="tuide-btn-secondary py-1.5 rounded-lg text-[11px] font-semibold">15m</button>
+                <button onclick="setPomodoroTarget(25)" class="tuide-btn-secondary py-1.5 rounded-lg text-[11px] font-semibold">25m</button>
+                <button onclick="setPomodoroTarget(45)" class="tuide-btn-secondary py-1.5 rounded-lg text-[11px] font-semibold">45m</button>
+                <button onclick="setPomodoroTarget(60)" class="tuide-btn-secondary py-1.5 rounded-lg text-[11px] font-semibold">60m</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="customTimerMinutes" type="number" min="1" max="180" placeholder="Custom mins..." class="flex-1 rounded-lg bg-[#FAF6EE] border border-[#D4C7AE] focus:border-[#4A7C59] focus:outline-none px-2.5 py-1.5 font-mono text-xs text-[#2F362B] placeholder-[#8C8474]" />
+                <button onclick="applyCustomCountdown()" class="tuide-btn-primary px-3 py-1.5 rounded-lg text-xs">Set</button>
+              </div>
+            </div>
+
+            <!-- Cumulative Study Stats -->
+            <div class="p-2.5 rounded-xl bg-[#F4EDE0] border border-[#E2D7C1] space-y-1 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[#666E5E]">Total Focus Logged:</span>
+                <span id="totalLoggedStudyDisplay" class="font-mono font-semibold text-[#335C41] tabular-nums">0h 00m</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[#666E5E]">Blind Boxes Unlocked:</span>
+                <span id="popoverBlindBoxCount" class="font-mono font-semibold text-[#C86D51] tabular-nums">0 Boxes</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <button onclick="toggleStudyTimer()" id="popoverTimerStartBtn" class="tuide-btn-primary flex-1 py-2 rounded-xl text-xs">
+                Start Focus
+              </button>
+              <button onclick="openBlindBoxShelf()" class="tuide-btn-secondary px-3 py-2 rounded-xl text-xs font-semibold text-[#C86D51]">
+                🎁 Shelf
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#FFFDF8] border border-[#DDD3BE]" title="Consecutive Strict Concept Passes">
+          <span class="text-sm">🌱</span>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-[#666E5E] font-semibold">Streak</div>
+            <div id="globalStreakDisplay" class="font-mono text-xs font-bold text-[#2F362B] tabular-nums">0 Passes</div>
+          </div>
+        </div>
+
+        <!-- Overall Mastery Ring -->
+        <div class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#FFFDF8] border border-[#DDD3BE]">
+          <div class="relative w-7 h-7 flex items-center justify-center">
+            <svg class="w-7 h-7 -rotate-90" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="14" fill="none" stroke="#E5DEC9" stroke-width="3" />
+              <circle id="globalMasteryRing" cx="18" cy="18" r="14" fill="none" stroke="#4A7C59" stroke-width="3" stroke-dasharray="87.96" stroke-dashoffset="87.96" stroke-linecap="round" />
+            </svg>
+            <span id="globalMasteryPct" class="absolute font-mono text-[8px] font-bold text-[#335C41] tabular-nums">0%</span>
+          </div>
+          <div class="hidden sm:block">
+            <div class="text-[10px] uppercase tracking-wider text-[#666E5E] font-semibold">Mastery</div>
+            <div id="globalMasterySub" class="text-xs font-bold text-[#2F362B] tabular-nums">0 / 8 Cleared</div>
+          </div>
+        </div>
+
+        <!-- Weak Spot Remediation Trigger -->
+        <button onclick="openWeakSpotModal()" class="tuide-btn-secondary flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold">
+          <span>Mistake Log</span>
+          <span id="mistakeCountBadge" class="px-1.5 py-0.2 rounded-full bg-[#F5E1DA] text-[#A84D32] border border-[#E4BFB3] font-mono font-bold text-[11px] tabular-nums">0</span>
+        </button>
+
+        <!-- Saved Jargon Glossary Trigger -->
+        <button onclick="openGlossaryModal()" class="tuide-btn-secondary flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold" title="Highlight any text anywhere in the app to explain finance jargon">
+          <span class="text-[#4A7C59]">🌿</span>
+          <span class="hidden sm:inline">Glossary</span>
+          <span id="glossaryCountBadge" class="px-1.5 py-0.2 rounded-full bg-[#E6EFE2] text-[#335C41] border border-[#C3D6BC] font-mono font-bold text-[11px] tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex">
+
+    <!-- Left Sidebar: All 8 Modules & Progress -->
+    <aside id="curriculumSidebar" class="fixed inset-y-0 left-0 z-30 w-80 bg-[#F7F1E5] border-r border-[#DDD3BE] transform -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col transition-transform duration-200 pt-16 lg:pt-0">
+      <div class="px-4 py-3.5 border-b border-[#DDD3BE] flex items-center justify-between">
+        <div>
+          <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#4A7C59]">Syllabus • Ch. 2–13</h2>
+          <p class="text-xs text-[#666E5E] mt-0.5">Select a chapter path to study</p>
+        </div>
+        <button id="closeSidebarBtn" class="lg:hidden p-1.5 rounded-lg text-[#666E5E] hover:text-[#2F362B] hover:bg-[#EAE0CC]">✕</button>
+      </div>
+
+      <div id="moduleListContainer" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Quick Formula & BA-II Plus Toggle -->
+      <div class="p-3.5 border-t border-[#DDD3BE] bg-[#F1E8D6] space-y-2">
+        <button onclick="toggleCalcDrawer()" class="tuide-btn-primary w-full py-2.5 px-3.5 rounded-xl text-xs flex items-center justify-between">
+          <span>TI BA-II Plus Simulator</span>
+          <span class="font-mono text-[10px] bg-[#2D4A36] text-[#FFFDF8] px-2 py-0.5 rounded-md font-semibold">CALC</span>
+        </button>
+        <button onclick="resetProgressPrompt()" class="w-full py-1.5 px-3 rounded-lg text-[11px] font-medium text-[#666E5E] hover:text-[#C86D51] transition text-center">
+          Reset Saved Progress
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Pedagogical Studio -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6">
+
+      <!-- Active Module Header Banner -->
+      <section class="tuide-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="activeModuleBadge" class="px-2.5 py-0.5 rounded-full bg-[#E7F0E3] border border-[#C0D4B9] text-[#335C41] font-mono text-[11px] font-semibold tracking-wide">MODULE 1 • CH. 2</span>
+              <span id="activeModuleStatus" class="px-2.5 py-0.5 rounded-full bg-[#F4EDE0] border border-[#DDD3BE] text-[#5C6454] font-mono text-xs font-medium">Mastery: 0%</span>
+            </div>
+            <h2 id="activeModuleTitle" class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#2D4A36]">Financial Statements &amp; Cash Flow</h2>
+            <p id="activeModuleSummary" class="text-xs sm:text-sm text-[#4D5645] max-w-3xl leading-relaxed"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="toggleLectureReference()" class="tuide-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2">
+              <span class="text-[#4A7C59]">📖</span>
+              <span>Formulas &amp; Exam Rules</span>
+            </button>
+            <button onclick="toggleVisualizerPanel()" class="tuide-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-2">
+              <span class="text-[#5C8EAD]">📈</span>
+              <span>Quantitative Visualizer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Lecture Notes & Key Traps Drawer -->
+        <div id="lectureReferenceDrawer" class="hidden mt-5 pt-5 border-t border-[#E3D9C4] grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl bg-[#F8F3E8] border border-[#DFD4BE] p-4">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[#335C41] mb-2.5">Core Formulas &amp; Identities</h3>
+            <ul id="moduleFormulasList" class="space-y-2 text-xs font-mono text-[#2F362B]"></ul>
+          </div>
+          <div class="rounded-xl bg-[#FAF0EC] border border-[#E6C7BC] p-4">
+            <h3 class="text-[11px] font-semibold uppercase tracking-wider text-[#A84D32] mb-2.5">Prof. Choi's Exam Traps &amp; Rules</h3>
+            <ul id="moduleTrapsList" class="space-y-2 text-xs text-[#3D352E]"></ul>
+          </div>
+        </div>
+
+        <!-- Collapsible Interactive SVG/Canvas Visualizer -->
+        <div id="visualizerDrawer" class="hidden mt-5 pt-5 border-t border-[#E3D9C4]">
+          <div class="rounded-xl bg-[#F8F3E8] border border-[#DFD4BE] p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 id="vizTitle" class="font-display text-sm sm:text-base font-bold text-[#2D4A36]">Interactive Quantitative Visualizer</h3>
+                <p id="vizSubtitle" class="text-xs text-[#666E5E]">Adjust model parameters below to inspect sensitivity in real time.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="setVizType('tvm')" id="vizTab-tvm" class="viz-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#4A7C59] text-[#FFFDF8]">TVM Compounding</button>
+                <button onclick="setVizType('bond')" id="vizTab-bond" class="viz-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FFFDF8] text-[#4D5645] border border-[#D8CCB4]">Bond Price vs YTM</button>
+                <button onclick="setVizType('normal')" id="vizTab-normal" class="viz-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FFFDF8] text-[#4D5645] border border-[#D8CCB4]">Normal Dist (±σ)</button>
+                <button onclick="setVizType('sml')" id="vizTab-sml" class="viz-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FFFDF8] text-[#4D5645] border border-[#D8CCB4]">CAPM &amp; SML Alpha</button>
+              </div>
+            </div>
+            <div id="vizControls" class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 bg-[#FFFDF8] p-3.5 rounded-xl border border-[#DFD4BE]"></div>
+            <div class="w-full overflow-hidden rounded-xl bg-[#FFFDF8] border border-[#DFD4BE] p-3">
+              <svg id="mainVisualizerSvg" viewBox="0 0 800 280" class="w-full h-56 sm:h-64 select-none"></svg>
+            </div>
+            <div id="vizInsightBox" class="mt-3 text-xs text-[#2D4A36] bg-[#EBF2E8] border border-[#C3D6BC] rounded-xl p-3 font-mono font-medium"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Mode Pedagogical Switcher Tabs -->
+      <nav class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5" aria-label="Learning Modes">
+        <button onclick="switchMode('feynman')" id="modeBtn-feynman" class="mode-tab flex flex-col items-start p-3.5 rounded-2xl border text-left transition bg-[#FFFDF8] border-[#4A7C59] ring-1 ring-[#4A7C59]/30 shadow-sm">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#4A7C59]">01 • AI RUBRIC</span>
+          </div>
+          <span class="text-sm font-bold text-[#2D4A36]">Feynman Defense</span>
+          <span class="text-xs text-[#666E5E] mt-0.5">Strict 0–100 Grading</span>
+        </button>
+
+        <button onclick="switchMode('drill')" id="modeBtn-drill" class="mode-tab flex flex-col items-start p-3.5 rounded-2xl border text-left transition bg-[#F7F1E5] border-[#DDD3BE] hover:border-[#9FB396]">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#666E5E]">02 • PROCEDURAL</span>
+          </div>
+          <span class="text-sm font-bold text-[#2F362B]">Quant Drill &amp; BA-II</span>
+          <span class="text-xs text-[#666E5E] mt-0.5">Randomized + Trap Check</span>
+        </button>
+
+        <button onclick="switchMode('flashcards')" id="modeBtn-flashcards" class="mode-tab flex flex-col items-start p-3.5 rounded-2xl border text-left transition bg-[#F7F1E5] border-[#DDD3BE] hover:border-[#9FB396]">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#666E5E]">03 • SM-2 QUEUE</span>
+          </div>
+          <span class="text-sm font-bold text-[#2F362B]">Active Recall</span>
+          <span class="text-xs text-[#666E5E] mt-0.5">Spaced Repetition</span>
+        </button>
+
+        <button onclick="switchMode('flaw')" id="modeBtn-flaw" class="mode-tab flex flex-col items-start p-3.5 rounded-2xl border text-left transition bg-[#F7F1E5] border-[#DDD3BE] hover:border-[#9FB396]">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#666E5E]">04 • AUDIT</span>
+          </div>
+          <span class="text-sm font-bold text-[#2F362B]">Spot the Flaw</span>
+          <span class="text-xs text-[#666E5E] mt-0.5">Error Detection</span>
+        </button>
+
+        <button onclick="switchMode('exam')" id="modeBtn-exam" class="mode-tab col-span-2 sm:col-span-1 flex flex-col items-start p-3.5 rounded-2xl border text-left transition bg-[#F7F1E5] border-[#DDD3BE] hover:border-[#9FB396]">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#666E5E]">05 • TIMED MOCK</span>
+          </div>
+          <span class="text-sm font-bold text-[#2F362B]">Cumulative Exam</span>
+          <span class="text-xs text-[#666E5E] mt-0.5">Strict Simulation</span>
+        </button>
+      </nav>
+
+      <!-- ===================================================================== -->
+      <!-- MODE 1: STRICT SOCRATIC & FEYNMAN DEFENSE LAB (AI-GRADED)             -->
+      <!-- ===================================================================== -->
+      <section id="view-feynman" class="mode-view space-y-4">
+        <div class="tuide-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E3D9C4]">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#4A7C59] font-semibold">Prof. Choi's Strict TA • Oral Defense</span>
+              <h3 class="font-display text-base sm:text-lg font-bold text-[#2D4A36] mt-0.5">Feynman Plain-English Concept Defense</h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="feynmanPromptSelect" onchange="selectFeynmanPrompt(this.value)" class="bg-[#FAF6EE] border border-[#D4C7AE] rounded-xl px-3 py-2 text-xs font-medium text-[#2F362B] focus:outline-none focus:border-[#4A7C59] max-w-xs sm:max-w-md">
+                <!-- Populated dynamically -->
+              </select>
+              <button onclick="nextFeynmanPrompt()" class="tuide-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold">
+                Next Prompt →
+              </button>
+            </div>
+          </div>
+
+          <!-- Prompt Box -->
+          <div class="mt-5 p-4 rounded-xl bg-[#F4EDE0] border-l-4 border-[#4A7C59]">
+            <div class="text-[11px] uppercase text-[#335C41] font-semibold mb-1">Defense Prompt — Explain in Plain English</div>
+            <p id="feynmanQuestionText" class="text-sm sm:text-base font-semibold text-[#2F362B] leading-relaxed"></p>
+            <p id="feynmanRubricHint" class="text-xs text-[#5C6454] mt-2"></p>
+          </div>
+
+          <!-- Student Input Area -->
+          <div class="mt-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="feynmanAnswerInput" class="text-xs font-semibold text-[#3D4537]">Your Plain-English Defense (Score ≥ 85/100 required to unlock mastery):</label>
+              <span id="feynmanWordCount" class="text-xs font-mono text-[#4A7C59] font-semibold tabular-nums">0 words</span>
+            </div>
+            <textarea id="feynmanAnswerInput" rows="5" oninput="updateFeynmanWordCount()" placeholder="Explain the underlying financial intuition step-by-step as if teaching a sharp freshman. Avoid circular jargon..." class="w-full rounded-xl bg-[#FAF6EE] border border-[#D4C7AE] focus:border-[#4A7C59] focus:outline-none p-3.5 text-sm text-[#2F362B] placeholder-[#8C8474] transition"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p class="text-xs text-[#666E5E]">
+                Evaluated across Clarity, Causal Intuition, Edge-Case Precision &amp; Zero Jargon-Hiding.
+              </p>
+              <div class="flex items-center gap-2">
+                <button onclick="clearFeynmanInput()" class="tuide-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold">Clear</button>
+                <button id="submitFeynmanBtn" onclick="gradeFeynmanDefense()" class="tuide-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                  <span>Submit for Strict Grading</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Grading Output Panel -->
+          <div id="feynmanFeedbackPanel" class="hidden mt-6 pt-6 border-t border-[#E3D9C4] space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-[#F6EFE0] border border-[#DFD4BE]">
+              <div class="flex items-center gap-4">
+                <div id="feynmanScoreCircle" class="w-14 h-14 rounded-xl flex flex-col items-center justify-center font-mono font-bold text-lg border tabular-nums">
+                  <span id="feynmanTotalScore">--</span>
+                  <span class="text-[9px] font-normal uppercase text-[#666E5E]">/ 100</span>
+                </div>
+                <div>
+                  <div id="feynmanVerdictBadge" class="inline-block px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold uppercase mb-1">Awaiting Verdict</div>
+                  <h4 id="feynmanVerdictHeadline" class="text-sm sm:text-base font-bold text-[#2F362B]">Professor's Evaluation</h4>
+                  <p id="feynmanFollowUpQuestion" class="text-xs text-[#335C41] mt-1 font-medium"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Pillar Rubric Breakdown -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE]">
+                <div class="text-[11px] font-medium text-[#666E5E]">1. Plain Clarity</div>
+                <div id="rubricClarity" class="font-mono text-base font-bold text-[#2F362B] mt-1 tabular-nums">-- / 25</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE]">
+                <div class="text-[11px] font-medium text-[#666E5E]">2. Causal Intuition</div>
+                <div id="rubricIntuition" class="font-mono text-base font-bold text-[#2F362B] mt-1 tabular-nums">-- / 25</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE]">
+                <div class="text-[11px] font-medium text-[#666E5E]">3. Edge-Case Precision</div>
+                <div id="rubricPrecision" class="font-mono text-base font-bold text-[#2F362B] mt-1 tabular-nums">-- / 25</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE]">
+                <div class="text-[11px] font-medium text-[#666E5E]">4. Zero Jargon-Hiding</div>
+                <div id="rubricJargon" class="font-mono text-base font-bold text-[#2F362B] mt-1 tabular-nums">-- / 25</div>
+              </div>
+            </div>
+
+            <!-- Detailed Critique & Model Standard -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#FAF0EC] border border-[#E6C7BC]">
+                <h5 class="text-[11px] font-semibold uppercase tracking-wider text-[#A84D32] mb-1.5">Logical Gaps &amp; Critique</h5>
+                <p id="feynmanCritiqueText" class="text-xs sm:text-sm text-[#3D352E] leading-relaxed"></p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#EBF2E8] border border-[#C3D6BC]">
+                <h5 class="text-[11px] font-semibold uppercase tracking-wider text-[#335C41] mb-1.5">Gold-Standard Intuition (Unlock ≥85%)</h5>
+                <p id="feynmanModelAnswerText" class="text-xs sm:text-sm text-[#2F362B] leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- MODE 2: QUANTITATIVE DRILL & BA-II PLUS KEYSTROKE MAPPER              -->
+      <!-- ===================================================================== -->
+      <section id="view-drill" class="mode-view hidden space-y-4">
+        <div class="tuide-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E3D9C4]">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#4A7C59] font-semibold">Procedural Quantitative Generator</span>
+              <h3 class="font-display text-base sm:text-lg font-bold text-[#2D4A36] mt-0.5">Randomized Lecture-Authentic Problem Set</h3>
+            </div>
+            <button onclick="generateQuantProblem()" class="tuide-btn-secondary px-3.5 py-2 rounded-xl font-semibold text-xs">
+              New Randomized Numbers
+            </button>
+          </div>
+
+          <!-- Problem Statement -->
+          <div class="mt-5 p-4 sm:p-5 rounded-xl bg-[#F4EDE0] border border-[#DFD4BE] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="drillTopicTag" class="px-2.5 py-0.5 rounded-full bg-[#E5EFF5] border border-[#BDD3E0] text-[#356380] font-mono text-[11px] font-semibold">Topic</span>
+              <span id="drillUnitsHint" class="text-xs font-mono text-[#666E5E]">Round to 2 decimal places</span>
+            </div>
+            <p id="drillProblemText" class="text-sm sm:text-base text-[#2F362B] leading-relaxed font-medium"></p>
+          </div>
+
+          <!-- Answer Submission Form -->
+          <div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+            <div class="flex-1">
+              <label for="drillUserAnswer" class="block text-xs font-semibold text-[#3D4537] mb-1.5">Your Computed Answer (Numeric):</label>
+              <div class="relative">
+                <input id="drillUserAnswer" type="number" step="any" onkeydown="if(event.key==='Enter') checkQuantAnswer()" placeholder="e.g., 1042.65 or 8.45" class="w-full rounded-xl bg-[#FAF6EE] border border-[#D4C7AE] focus:border-[#4A7C59] focus:outline-none px-3.5 py-2.5 font-mono text-sm text-[#2F362B] placeholder-[#8C8474] tabular-nums" />
+                <span id="drillSuffixLabel" class="absolute right-3.5 top-3 font-mono text-xs font-semibold text-[#4A7C59]"></span>
+              </div>
+            </div>
+            <button onclick="checkQuantAnswer()" class="tuide-btn-primary px-5 py-2.5 rounded-xl text-xs sm:text-sm">
+              Verify Calculation
+            </button>
+            <button onclick="revealDrillSolution()" class="tuide-btn-secondary px-4 py-2.5 rounded-xl font-semibold text-xs">
+              Show Steps &amp; BA-II+
+            </button>
+          </div>
+
+          <!-- Immediate Trap Diagnosis & Step-by-Step Solution -->
+          <div id="drillFeedbackBox" class="hidden mt-6 space-y-4">
+            <div id="drillResultBanner" class="p-4 rounded-xl border"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Algebraic Breakdown -->
+              <div class="p-4 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE]">
+                <h4 class="text-[11px] font-semibold uppercase tracking-wider text-[#335C41] mb-2.5">Step-by-Step Formula Solution</h4>
+                <div id="drillFormulaSteps" class="space-y-2 text-xs sm:text-sm font-mono text-[#2F362B] leading-relaxed"></div>
+              </div>
+
+              <!-- TI BA-II Plus Keystroke Sequence -->
+              <div class="p-4 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE]">
+                <div class="flex items-center justify-between mb-2.5">
+                  <h4 class="text-[11px] font-semibold uppercase tracking-wider text-[#A84D32]">TI BA-II Plus Keystrokes</h4>
+                  <button onclick="loadDrillIntoCalc()" class="text-[11px] font-semibold text-[#4A7C59] hover:underline">Load into Simulator →</button>
+                </div>
+                <div id="drillBaiiSteps" class="space-y-2 text-xs font-mono text-[#2F362B]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- MODE 3: ACTIVE RECALL & SPACED REPETITION FLASHCARDS (SM-2)           -->
+      <!-- ===================================================================== -->
+      <section id="view-flashcards" class="mode-view hidden space-y-4">
+        <div class="tuide-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E3D9C4]">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#4A7C59] font-semibold">SM-2 Spaced Repetition Engine</span>
+              <h3 class="font-display text-base sm:text-lg font-bold text-[#2D4A36] mt-0.5">Formula &amp; Exam-Trap Flashcards</h3>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <span id="fcQueueStats" class="px-3 py-1.5 rounded-xl bg-[#F4EDE0] border border-[#DFD4BE] font-mono font-semibold text-[#335C41] tabular-nums">Card 1 of 1</span>
+              <label class="flex items-center gap-1.5 text-[#3D4537] font-medium cursor-pointer">
+                <input type="checkbox" id="fcAllModulesToggle" onchange="initFlashcardQueue()" class="rounded border-[#C8BCA4] text-[#4A7C59] focus:ring-0">
+                <span>All 8 Modules</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Flashcard Stage -->
+          <div class="mt-6 max-w-2xl mx-auto">
+            <div id="holoFlashcardSurface" onclick="flipFlashcard()" class="cursor-pointer min-h-[260px] rounded-2xl bg-gradient-to-br from-[#FFFDF8] via-[#F7F1E3] to-[#EEF4EC] border border-[#D4C7AE] hover:border-[#4A7C59] p-6 sm:p-8 flex flex-col justify-between transition-all shadow-md">
+              <div class="flex items-center justify-between text-xs">
+                <span id="fcCardModuleTag" class="px-2.5 py-0.5 rounded-full bg-[#E7F0E3] border border-[#C0D4B9] text-[#335C41] font-mono font-semibold">CH. 2</span>
+                <span id="fcSideIndicator" class="text-[#666E5E] font-mono text-[11px] uppercase">FRONT • CLICK OR [SPACE] TO FLIP</span>
+              </div>
+
+              <div id="fcCardContent" class="my-6 text-center space-y-3">
+                <p id="fcFrontText" class="font-display text-lg sm:text-xl font-bold text-[#2D4A36] leading-snug"></p>
+                <div id="fcBackContainer" class="hidden pt-5 border-t border-[#E3D9C4] space-y-2.5 text-left">
+                  <div class="text-[11px] uppercase text-[#4A7C59] font-semibold">Answer &amp; Exam Rule:</div>
+                  <p id="fcBackText" class="text-sm sm:text-base font-semibold text-[#2F362B] leading-relaxed"></p>
+                  <p id="fcTrapNote" class="text-xs text-[#8C3D26] bg-[#FAF0EC] border border-[#E6C7BC] rounded-xl p-3 mt-2"></p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-[#666E5E] font-mono">
+                <span id="fcIntervalInfo">SM-2 Status: New</span>
+                <span>[Space] Flip • [1–4] Rate</span>
+              </div>
+            </div>
+
+            <!-- SM-2 Rating Controls -->
+            <div id="fcRatingControls" class="mt-4 grid grid-cols-4 gap-2">
+              <button onclick="rateFlashcard(1)" class="tuide-btn-secondary p-3 rounded-xl text-center hover:border-[#C86D51]">
+                <div class="text-xs font-bold text-[#B34D32]">1 • Again</div>
+                <div class="text-[10px] font-mono text-[#666E5E] mt-0.5">&lt; 1m (Reset)</div>
+              </button>
+              <button onclick="rateFlashcard(2)" class="tuide-btn-secondary p-3 rounded-xl text-center hover:border-[#D49A42]">
+                <div class="text-xs font-bold text-[#A67321]">2 • Hard</div>
+                <div class="text-[10px] font-mono text-[#666E5E] mt-0.5">12 hours</div>
+              </button>
+              <button onclick="rateFlashcard(3)" class="tuide-btn-secondary p-3 rounded-xl text-center hover:border-[#4A7C59]">
+                <div class="text-xs font-bold text-[#3B6648]">3 • Good</div>
+                <div class="text-[10px] font-mono text-[#666E5E] mt-0.5">1–3 days</div>
+              </button>
+              <button onclick="rateFlashcard(4)" class="tuide-btn-secondary p-3 rounded-xl text-center hover:border-[#5C8EAD]">
+                <div class="text-xs font-bold text-[#356380]">4 • Easy</div>
+                <div class="text-[10px] font-mono text-[#666E5E] mt-0.5">4+ days</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- MODE 4: "SPOT THE FLAW" ERROR-ANALYSIS CHALLENGES                     -->
+      <!-- ===================================================================== -->
+      <section id="view-flaw" class="mode-view hidden space-y-4">
+        <div class="tuide-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E3D9C4]">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-[#A84D32] font-semibold">Forensic Exam Audit</span>
+              <h3 class="font-display text-base sm:text-lg font-bold text-[#2D4A36] mt-0.5">"Spot the Flaw" in Student Solutions</h3>
+            </div>
+            <button onclick="nextFlawChallenge()" class="tuide-btn-secondary px-3.5 py-2 rounded-xl text-xs font-semibold">
+              Next Case Study →
+            </button>
+          </div>
+
+          <div class="mt-5 p-4 rounded-xl bg-[#F4EDE0] border border-[#DFD4BE]">
+            <div class="text-[11px] text-[#335C41] font-semibold uppercase mb-1">Exam Problem Context</div>
+            <p id="flawProblemPrompt" class="text-sm sm:text-base text-[#2F362B] font-medium leading-relaxed"></p>
+          </div>
+
+          <div class="mt-5">
+            <p class="text-xs font-semibold text-[#3D4537] mb-3">Select the exact step below containing a conceptual or mathematical error:</p>
+            <div id="flawStepsContainer" class="space-y-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div id="flawFeedbackPanel" class="hidden mt-5 p-4 rounded-xl border"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- MODE 5: COMPREHENSIVE CUMULATIVE EXAM SIMULATOR (TIMED STRICT MODE)   -->
+      <!-- ===================================================================== -->
+      <section id="view-exam" class="mode-view hidden space-y-4">
+        <div class="tuide-card rounded-2xl p-5 sm:p-6">
+          <!-- Exam Setup Screen -->
+          <div id="examSetupScreen" class="space-y-5">
+            <div class="pb-4 border-b border-[#E3D9C4]">
+              <span class="text-[11px] uppercase tracking-wider text-[#4A7C59] font-semibold">UC Lindner College of Business • Mock Assessment</span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-[#2D4A36] mt-0.5">Comprehensive Cumulative Exam Simulator</h3>
+              <p class="text-xs sm:text-sm text-[#666E5E] mt-1">Locked answers until submission, strict countdown timer, chapter-by-chapter diagnostics, and automatic Mistake Log export.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <button onclick="startCumulativeExam(10)" class="tuide-btn-secondary p-5 rounded-2xl text-left">
+                <div class="text-[11px] font-semibold uppercase text-[#4A7C59]">Quick Check</div>
+                <div class="font-display text-lg font-bold text-[#2D4A36] mt-1">10 Questions</div>
+                <div class="text-xs text-[#666E5E] mt-1">15 Minutes • Mixed Ch. 2–13</div>
+              </button>
+              <button onclick="startCumulativeExam(20)" class="tuide-btn-secondary p-5 rounded-2xl text-left">
+                <div class="text-[11px] font-semibold uppercase text-[#356380]">Midterm Simulation</div>
+                <div class="font-display text-lg font-bold text-[#2D4A36] mt-1">20 Questions</div>
+                <div class="text-xs text-[#666E5E] mt-1">35 Minutes • Full Coverage</div>
+              </button>
+              <button onclick="startCumulativeExam(30)" class="tuide-btn-secondary p-5 rounded-2xl text-left">
+                <div class="text-[11px] font-semibold uppercase text-[#A84D32]">Final Exam Gauntlet</div>
+                <div class="font-display text-lg font-bold text-[#2D4A36] mt-1">30 Questions</div>
+                <div class="text-xs text-[#666E5E] mt-1">55 Minutes • Strict Exam Pace</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Exam Screen -->
+          <div id="examActiveScreen" class="hidden space-y-5">
+            <div class="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-[#FFFDF8]/95 backdrop-blur border border-[#C3D6BC] shadow-md">
+              <div class="flex items-center gap-3">
+                <span class="px-2.5 py-0.5 rounded-md bg-[#4A7C59] text-[#FFFDF8] font-mono text-[11px] font-bold">TIMED EXAM</span>
+                <span id="examProgressText" class="text-xs font-semibold text-[#2F362B] tabular-nums">Answered: 0 / 10</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div id="examTimerDisplay" class="font-mono text-sm font-bold text-[#335C41] bg-[#F4EDE0] px-3 py-1 rounded-lg border border-[#DFD4BE] tabular-nums">15:00</div>
+                <button onclick="submitCumulativeExam()" class="tuide-btn-primary px-4 py-2 rounded-xl text-xs">
+                  Submit Exam
+                </button>
+              </div>
+            </div>
+
+            <div id="examQuestionsContainer" class="space-y-4"></div>
+          </div>
+
+          <!-- Exam Diagnostic Report Screen -->
+          <div id="examReportScreen" class="hidden space-y-5">
+            <div class="p-5 rounded-2xl bg-[#F4EDE0] border border-[#DFD4BE] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-[11px] uppercase text-[#4A7C59] font-semibold">Diagnostic Performance Report</div>
+                <h3 id="examFinalScoreHeadline" class="font-display text-2xl font-bold text-[#2D4A36] mt-1 tabular-nums">Score: 0% (0 / 10)</h3>
+                <p id="examFinalVerdict" class="text-xs sm:text-sm text-[#4D5645] mt-1"></p>
+              </div>
+              <button onclick="resetExamToSetup()" class="tuide-btn-primary px-4 py-2 rounded-xl text-xs">
+                Configure New Exam
+              </button>
+            </div>
+
+            <div id="examChapterBreakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+            <div id="examDetailedReview" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating / Dockable TI BA-II Plus Meadow Edition Simulator -->
+    <aside id="baiiCalcDrawer" class="hidden fixed bottom-4 right-4 z-50 w-80 sm:w-84 rounded-2xl bg-[#FFFDF8] border border-[#C8BCA4] shadow-2xl overflow-hidden">
+      <div class="bg-[#EFE6D5] border-b border-[#DDD3BE] px-4 py-2.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#4A7C59]"></span>
+          <span class="font-mono text-xs font-bold tracking-wider text-[#2D4A36]">TI BA-II PLUS • ATELIER</span>
+        </div>
+        <button onclick="toggleCalcDrawer()" class="text-[#666E5E] hover:text-[#2F362B] text-xs font-semibold">✕</button>
+      </div>
+
+      <div class="p-4 space-y-3 bg-[#FAF6EE]">
+        <!-- Soft Sage LCD Screen -->
+        <div class="rounded-xl bg-[#E3EBDD] text-[#223326] p-3 font-mono border border-[#BDCBB5] shadow-inner">
+          <div class="flex items-center justify-between text-[10px] font-semibold text-[#4C6150]">
+            <span id="calcRegLabel" class="text-[#335C41]">READY</span>
+            <span>P/Y = <span id="calcPyDisplay">1</span> | END</span>
+          </div>
+          <div id="calcMainDisplay" class="text-right text-2xl font-bold tracking-tight mt-0.5 overflow-x-auto text-[#1F2E22] tabular-nums">0.00</div>
+        </div>
+
+        <!-- TVM Register Status Bar -->
+        <div class="grid grid-cols-5 gap-1 text-center font-mono text-[10px] bg-[#F2EAD9] p-1.5 rounded-xl border border-[#DFD4BE] tabular-nums">
+          <div><div class="text-[#666E5E]">N</div><div id="reg-N" class="text-[#2F362B] font-bold">0</div></div>
+          <div><div class="text-[#666E5E]">I/Y</div><div id="reg-IY" class="text-[#2F362B] font-bold">0</div></div>
+          <div><div class="text-[#666E5E]">PV</div><div id="reg-PV" class="text-[#2F362B] font-bold">0</div></div>
+          <div><div class="text-[#666E5E]">PMT</div><div id="reg-PMT" class="text-[#2F362B] font-bold">0</div></div>
+          <div><div class="text-[#666E5E]">FV</div><div id="reg-FV" class="text-[#2F362B] font-bold">0</div></div>
+        </div>
+
+        <!-- Top Control Row: CPT & Clear TVM -->
+        <div class="grid grid-cols-4 gap-1.5 font-mono text-xs">
+          <button onclick="calcPressCpt()" id="btn-CPT" class="baii-key py-2 rounded-lg bg-[#C86D51] hover:bg-[#B85E43] text-[#FFFDF8] font-bold">CPT</button>
+          <button onclick="calcClearTvm()" class="baii-key py-2 rounded-lg bg-[#EDE2CC] hover:bg-[#E2D4B8] text-[#2F362B] font-semibold col-span-2 border border-[#D4C7AE]">CLR TVM</button>
+          <button onclick="calcClearEntry()" class="baii-key py-2 rounded-lg bg-[#F5E1DA] hover:bg-[#EDD1C7] text-[#A84D32] font-semibold border border-[#E4BFB3]">CE/C</button>
+        </div>
+
+        <!-- 3rd Row: 5 TVM Keys -->
+        <div class="grid grid-cols-5 gap-1.5 font-mono text-xs">
+          <button onclick="calcTvmKey('N')" class="baii-key py-2 rounded-lg bg-[#E4EFE0] hover:bg-[#D5E5CF] text-[#2D4A36] border border-[#BDD1B6] font-bold">N</button>
+          <button onclick="calcTvmKey('IY')" class="baii-key py-2 rounded-lg bg-[#E4EFE0] hover:bg-[#D5E5CF] text-[#2D4A36] border border-[#BDD1B6] font-bold">I/Y</button>
+          <button onclick="calcTvmKey('PV')" class="baii-key py-2 rounded-lg bg-[#E4EFE0] hover:bg-[#D5E5CF] text-[#2D4A36] border border-[#BDD1B6] font-bold">PV</button>
+          <button onclick="calcTvmKey('PMT')" class="baii-key py-2 rounded-lg bg-[#E4EFE0] hover:bg-[#D5E5CF] text-[#2D4A36] border border-[#BDD1B6] font-bold">PMT</button>
+          <button onclick="calcTvmKey('FV')" class="baii-key py-2 rounded-lg bg-[#E4EFE0] hover:bg-[#D5E5CF] text-[#2D4A36] border border-[#BDD1B6] font-bold">FV</button>
+        </div>
+
+        <!-- Keypad Grid -->
+        <div class="grid grid-cols-4 gap-1.5 font-mono text-sm">
+          <button onclick="calcDigit('7')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">7</button>
+          <button onclick="calcDigit('8')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">8</button>
+          <button onclick="calcDigit('9')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">9</button>
+          <button onclick="calcOp('/')" class="baii-key py-2 rounded-lg bg-[#EFE6D5] hover:bg-[#E4D8C1] text-[#335C41] font-bold border border-[#D4C7AE]">÷</button>
+
+          <button onclick="calcDigit('4')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">4</button>
+          <button onclick="calcDigit('5')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">5</button>
+          <button onclick="calcDigit('6')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">6</button>
+          <button onclick="calcOp('*')" class="baii-key py-2 rounded-lg bg-[#EFE6D5] hover:bg-[#E4D8C1] text-[#335C41] font-bold border border-[#D4C7AE]">×</button>
+
+          <button onclick="calcDigit('1')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">1</button>
+          <button onclick="calcDigit('2')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">2</button>
+          <button onclick="calcDigit('3')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">3</button>
+          <button onclick="calcOp('-')" class="baii-key py-2 rounded-lg bg-[#EFE6D5] hover:bg-[#E4D8C1] text-[#335C41] font-bold border border-[#D4C7AE]">−</button>
+
+          <button onclick="calcDigit('0')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">0</button>
+          <button onclick="calcDigit('.')" class="baii-key py-2 rounded-lg bg-[#FFFDF8] hover:bg-[#F2EAD9] text-[#2F362B] font-semibold border border-[#DDD3BE]">.</button>
+          <button onclick="calcNegate()" class="baii-key py-2 rounded-lg bg-[#EFE6D5] hover:bg-[#E4D8C1] text-[#A84D32] font-bold border border-[#D4C7AE]">+/−</button>
+          <button onclick="calcOp('+')" class="baii-key py-2 rounded-lg bg-[#EFE6D5] hover:bg-[#E4D8C1] text-[#335C41] font-bold border border-[#D4C7AE]">+</button>
+
+          <button onclick="calcEquals()" class="baii-key col-span-4 py-2 rounded-lg bg-[#4A7C59] hover:bg-[#3D694A] text-[#FFFDF8] font-bold">=</button>
+        </div>
+        <p class="text-[10px] text-[#666E5E] text-center">Sign Convention: Outflows (−) vs Inflows (+). Enter I/Y as %.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BLIND BOX UNBOXING & REWARD SHELF MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="blindBoxModal" class="hidden fixed inset-0 z-50 bg-[#2F362B]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tuide-card rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-[#E3D9C4] bg-[#F6EFE0] flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#C86D51]">Pomodoro Focus Reward</span>
+          <h3 class="font-display text-lg font-bold text-[#2D4A36]">Ghibli Blind Box &amp; Cozy Treat Shelf</h3>
+        </div>
+        <button onclick="closeBlindBoxModal()" class="p-1.5 rounded-lg text-[#666E5E] hover:text-[#2F362B] hover:bg-[#EAE0CC]">✕</button>
+      </div>
+
+      <!-- Active Unboxing Stage (Shown when a focus session finishes or user opens an earned box) -->
+      <div id="blindBoxUnboxStage" class="hidden p-6 bg-gradient-to-b from-[#FAF6EE] to-[#EEF4EC] border-b border-[#E3D9C4] text-center space-y-4">
+        <div id="blindBoxParcelVisual" class="w-24 h-24 mx-auto rounded-3xl bg-[#FFFDF8] border-2 border-[#D49A42] flex items-center justify-center text-5xl shadow-md animate-gentle-float cursor-pointer" onclick="revealBlindBoxReward()">
+          🎁
+        </div>
+        <div id="blindBoxPromptText" class="space-y-1">
+          <h4 class="font-display text-base font-bold text-[#2D4A36]">You Completed Your Focus Session!</h4>
+          <p class="text-xs text-[#5C6454]">Tap the ribbon-wrapped parcel above to unbox your real-life cozy treat &amp; keepsake.</p>
+        </div>
+        <div id="blindBoxRevealedCard" class="hidden p-4 rounded-2xl bg-[#FFFDF8] border border-[#C3D6BC] space-y-2 text-center shadow-sm">
+          <div id="revealedRewardRarity" class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#EBF2E8] text-[#335C41]">COZY TREAT</div>
+          <div id="revealedRewardIcon" class="text-4xl">🧋</div>
+          <h4 id="revealedRewardTitle" class="font-display text-lg font-bold text-[#2D4A36]">Brown Sugar Boba Break!</h4>
+          <p id="revealedRewardDesc" class="text-xs text-[#4D5645] leading-relaxed">Step away from your desk and treat yourself to a fresh boba tea or iced matcha!</p>
+        </div>
+        <div id="blindBoxActionButtons" class="flex items-center justify-center gap-2">
+          <button id="unboxNowBtn" onclick="revealBlindBoxReward()" class="tuide-btn-primary px-5 py-2.5 rounded-xl text-xs">
+            ✨ Unbox My Reward
+          </button>
+          <button id="startBreakAfterUnboxBtn" onclick="startCozyBreakFromModal()" class="hidden tuide-btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">
+            🍵 Start 5m Cozy Break
+          </button>
+        </div>
+      </div>
+
+      <!-- Collected Treats & Keepsakes Shelf -->
+      <div class="p-5 overflow-y-auto space-y-3 flex-1">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-[#3D4537]">Your Unlocked Treat &amp; Keepsake Collection</span>
+          <span id="shelfTotalCounter" class="text-xs font-mono font-semibold text-[#4A7C59]">0 Collected</span>
+        </div>
+        <div id="blindBoxHistoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <div class="p-3.5 border-t border-[#E3D9C4] bg-[#F6EFE0] flex justify-between items-center">
+        <span class="text-[11px] text-[#666E5E]">Finish any Pomodoro timer to earn a new box!</span>
+        <button onclick="closeBlindBoxModal()" class="tuide-btn-primary px-4 py-1.5 rounded-xl text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weak-Spot Remediation & Mistake Log Modal -->
+  <div id="weakSpotModal" class="hidden fixed inset-0 z-50 bg-[#2F362B]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tuide-card rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-[#E3D9C4] bg-[#F6EFE0] flex items-center justify-between rounded-t-2xl">
+        <div>
+          <h3 class="font-display text-base font-bold text-[#2D4A36]">Weak-Spot Remediation &amp; Mistake Log</h3>
+          <p class="text-xs text-[#666E5E]">Every missed calculation, exam question, or flawed defense is tracked until resolved.</p>
+        </div>
+        <button onclick="closeWeakSpotModal()" class="p-1.5 rounded-lg text-[#666E5E] hover:text-[#2F362B] hover:bg-[#EAE0CC]">✕</button>
+      </div>
+      <div id="mistakeLogList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+      <div class="p-3.5 border-t border-[#E3D9C4] flex justify-between items-center bg-[#F6EFE0] rounded-b-2xl">
+        <button onclick="clearMistakeLog()" class="text-xs font-semibold text-[#A84D32] hover:underline">Clear Resolved Log</button>
+        <button onclick="closeWeakSpotModal()" class="tuide-btn-primary px-4 py-1.5 rounded-xl text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#2D4A36] border border-[#4A7C59] text-[#FFFDF8] text-xs font-medium shadow-lg"></div>
+
+  <!-- ===================================================================== -->
+  <!-- HIGHLIGHT-TO-EXPLAIN FLOATING SELECTION PILL                          -->
+  <!-- ===================================================================== -->
+  <div id="selectionExplainPill" class="hidden fixed z-50 tuide-popover-enter">
+    <button onmousedown="event.preventDefault()" onclick="triggerExplainSelection()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#2D4A36] hover:bg-[#233B2A] text-[#FFFDF8] text-xs font-semibold shadow-lg border border-[#4A7C59] transition">
+      <span>🌿 Explain</span>
+      <span id="selectionPillPreview" class="font-mono text-[11px] text-[#DCEAD7] max-w-[160px] truncate border-l border-[#4A7C59] pl-2"></span>
+      <kbd class="hidden sm:inline-block ml-1 px-1.5 py-0.2 text-[10px] font-mono bg-[#3D664A] text-[#FFFDF8] rounded">E</kbd>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEXTUAL FINANCE JARGON EXPLAINER POPOVER CARD                      -->
+  <!-- ===================================================================== -->
+  <div id="jargonExplainerCard" class="hidden fixed z-50 w-[92vw] max-w-md rounded-2xl bg-[#FFFDF8] border border-[#C8BCA4] shadow-2xl tuide-popover-enter overflow-hidden">
+    <!-- Card Header -->
+    <div class="bg-[#F2EAD9] border-b border-[#DFD4BE] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2">
+          <span class="text-[10px] uppercase tracking-wider text-[#335C41] font-bold">🌿 FIN 3080 Jargon Decoder</span>
+          <span id="explainerSourceTag" class="px-2 py-0.2 rounded-full bg-[#E7F0E3] text-[#335C41] font-mono text-[10px] font-semibold">INSTANT + AI</span>
+        </div>
+        <h4 id="explainerTermTitle" class="font-display text-sm font-bold text-[#2D4A36] truncate mt-0.5">Selected Term</h4>
+      </div>
+      <button onclick="closeJargonExplainer()" class="p-1 rounded text-[#666E5E] hover:text-[#2F362B] text-xs font-semibold shrink-0" aria-label="Close Explainer">✕</button>
+    </div>
+
+    <!-- Card Scrollable Body -->
+    <div class="p-4 space-y-3 max-h-[62vh] overflow-y-auto text-xs leading-relaxed">
+      <!-- Surrounding Context Pill -->
+      <div id="explainerContextPreview" class="px-3 py-1.5 rounded-xl bg-[#F8F3E8] border border-[#E3D9C4] text-[11px] text-[#666E5E] italic line-clamp-2"></div>
+
+      <!-- 1. Plain-English Meaning -->
+      <div class="space-y-1">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#666E5E]">1. Plain-English Meaning</div>
+        <p id="explainerPlainMeaning" class="text-[#2F362B] font-semibold text-xs sm:text-[13px]"></p>
+      </div>
+
+      <!-- 2. In This Exact Context -->
+      <div class="p-3 rounded-xl bg-[#EBF2E8] border border-[#C3D6BC] space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-[#335C41]">2. In This Specific Context</span>
+          <span id="explainerAiSpinner" class="hidden text-[10px] font-mono text-[#335C41] animate-pulse-subtle">Refining with AI...</span>
+        </div>
+        <p id="explainerInContext" class="text-[#2F362B] text-xs"></p>
+      </div>
+
+      <!-- 3. Quick Intuition / Analogy -->
+      <div class="space-y-1">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#666E5E]">3. Quick Intuition / Analogy</div>
+        <p id="explainerAnalogy" class="text-[#4D5645] text-xs"></p>
+      </div>
+
+      <!-- 4. Prof. Choi Exam Tip / Trap -->
+      <div id="explainerTrapBox" class="p-2.5 rounded-xl bg-[#FAF0EC] border border-[#E6C7BC] space-y-1">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-[#A84D32]">4. Prof. Choi Exam Tip / Trap</div>
+        <p id="explainerExamTip" class="text-[#3D352E] text-xs"></p>
+      </div>
+
+      <!-- Follow-Up Mini Q&A Thread -->
+      <div id="explainerFollowUpThread" class="hidden space-y-2 pt-2 border-t border-[#E3D9C4]"></div>
+
+      <!-- Quick Follow-Up Input -->
+      <div class="pt-2 border-t border-[#E3D9C4]">
+        <div class="flex items-center gap-1.5">
+          <input id="explainerFollowUpInput" type="text" onkeydown="if(event.key==='Enter') askExplainerFollowUp()" placeholder="Ask a quick follow-up (e.g., 'Give a tiny example')..." class="flex-1 rounded-xl bg-[#FAF6EE] border border-[#D4C7AE] focus:border-[#4A7C59] focus:outline-none px-2.5 py-1.5 text-xs text-[#2F362B] placeholder-[#8C8474]" />
+          <button id="explainerFollowUpBtn" onclick="askExplainerFollowUp()" class="tuide-btn-primary px-3 py-1.5 rounded-xl text-xs shrink-0">Ask</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Footer Actions -->
+    <div class="px-4 py-2.5 bg-[#F6EFE0] border-t border-[#E3D9C4] flex items-center justify-between gap-2">
+      <button onclick="saveExplainedToFlashcards()" class="tuide-btn-secondary px-3 py-1.5 rounded-xl text-[11px] font-semibold text-[#335C41] flex items-center gap-1.5">
+        <span>+ Save to Flashcards</span>
+      </button>
+      <button onclick="openGlossaryModal()" class="text-[11px] font-semibold text-[#666E5E] hover:text-[#335C41]">
+        View Glossary History →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- GLOSSARY HISTORY MODAL                                                -->
+  <!-- ===================================================================== -->
+  <div id="glossaryModal" class="hidden fixed inset-0 z-50 bg-[#2F362B]/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="tuide-card rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-[#E3D9C4] bg-[#F6EFE0] flex items-center justify-between rounded-t-2xl">
+        <div>
+          <h3 class="font-display text-base font-bold text-[#2D4A36]">Decoded Finance Jargon &amp; Glossary History</h3>
+          <p class="text-xs text-[#666E5E]">Highlight any phrase anywhere in FIN 3080 to decode it and build your personal dictionary.</p>
+        </div>
+        <button onclick="closeGlossaryModal()" class="p-1.5 rounded-lg text-[#666E5E] hover:text-[#2F362B] hover:bg-[#EAE0CC]">✕</button>
+      </div>
+      <div id="glossaryHistoryList" class="p-4 overflow-y-auto space-y-2.5 flex-1"></div>
+      <div class="p-3.5 border-t border-[#E3D9C4] flex justify-between items-center bg-[#F6EFE0] rounded-b-2xl">
+        <button onclick="clearGlossaryHistory()" class="text-xs font-semibold text-[#A84D32] hover:underline">Clear History</button>
+        <button onclick="closeGlossaryModal()" class="tuide-btn-primary px-4 py-1.5 rounded-xl text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// 1. PERSISTENT APPLICATION STATE (LocalStorage)
+// ============================================================================
+const STORAGE_KEY = "FIN3080_CHOI_STUDIO_V1";
+
+let appState = {
+  activeModuleId: 1,
+  activeMode: "feynman",
+  streak: 0,
+  moduleMastery: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 },
+  feynmanPassedIds: [],
+  fcProgress: {},
+  mistakes: [],
+  glossaryHistory: [],
+  customFlashcards: [],
+  totalStudySeconds: 0,
+  blindBoxRewards: [],
+  unopenedBoxes: 0
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      appState = { ...appState, ...parsed };
+      if (!appState.moduleMastery) {
+        appState.moduleMastery = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 };
+      }
+      if (!Array.isArray(appState.blindBoxRewards)) appState.blindBoxRewards = [];
+      if (typeof appState.unopenedBoxes !== "number") appState.unopenedBoxes = 0;
+      if (Array.isArray(appState.customFlashcards) && typeof FLASHCARDS_DB !== "undefined") {
+        appState.customFlashcards.forEach(c => {
+          if (!FLASHCARDS_DB.some(existing => existing.id === c.id)) {
+            FLASHCARDS_DB.push(c);
+          }
+        });
+      }
+    }
+  } catch (e) {
+    // Fallback to clean state if storage is restricted
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {
+    // Ignore storage quota errors
+  }
+  updateGlobalHud();
+}
+
+function showToast(msg) {
+  const banner = document.getElementById("toastBanner");
+  if (!banner) return;
+  banner.textContent = msg;
+  banner.classList.remove("hidden");
+  clearTimeout(window.__toastTimeout);
+  window.__toastTimeout = setTimeout(() => {
+    banner.classList.add("hidden");
+  }, 3400);
+}
+
+// ============================================================================
+// 2. PROF. ALBERT CHOI'S FIN 3080 SYLLABUS & CURRICULUM DATA (CH. 2 - 13)
+// ============================================================================
+const MODULES = [
+  {
+    id: 1,
+    code: "MODULE 1 • CH. 2",
+    title: "Financial Statements & Cash Flow",
+    summary: "Distinguishing accounting income from true cash flow: Operating Cash Flow (OCF), Net Capital Spending (NCS), Change in Net Working Capital (ΔNWC), and the Cash Flow Identity.",
+    formulas: [
+      "OCF = EBIT + Depreciation − Taxes",
+      "NCS = Ending Net Fixed Assets − Beginning Net Fixed Assets + Depreciation",
+      "ΔNWC = Ending NWC − Beginning NWC  (where NWC = Current Assets − Current Liabilities)",
+      "CFFA = OCF − NCS − ΔNWC = Cash Flow to Creditors + Cash Flow to Stockholders",
+      "CF to Creditors = Interest Paid − Net New Borrowing",
+      "CF to Stockholders = Dividends Paid − Net New Equity Raised"
+    ],
+    traps: [
+      "NEVER subtract Interest Expense when calculating Operating Cash Flow (OCF)—interest is a financing cash flow.",
+      "An increase in Net Working Capital (+ΔNWC) is a cash OUTFLOW (−ΔNWC) because cash is tied up in inventory/receivables.",
+      "Depreciation is a non-cash expense that creates a real cash tax shield equal to Depreciation × Marginal Tax Rate."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m1-p1",
+        title: "Why Net Income ≠ Cash Flow",
+        question: "Explain in plain English why a profitable firm reporting positive Net Income on its Income Statement can still run out of cash and go bankrupt.",
+        hint: "Discuss accrual accounting, non-cash charges, capital expenditures (NCS), and working capital buildup (ΔNWC).",
+        modelAnswer: "Net Income uses accrual accounting, which recognizes revenue when earned rather than when cash is collected and spreads large equipment costs over years via depreciation. A fast-growing company can show strong paper profits while burning cash on upfront inventory, unpaid customer receivables (+ΔNWC), and heavy upfront machinery purchases (NCS)."
+      },
+      {
+        id: "m1-p2",
+        title: "The Cash Flow Identity",
+        question: "Why must Cash Flow from Assets (CFFA) always equal Cash Flow to Creditors plus Cash Flow to Stockholders?",
+        hint: "Think about sources and uses of cash between operations and capital providers.",
+        modelAnswer: "Every dollar of free cash generated by a firm's operating assets (after paying operating bills, taxes, new equipment, and working capital) cannot vanish—it must either be paid out to debt holders (interest/principal) or equity holders (dividends/buybacks), or retained as cash."
+      }
+    ]
+  },
+  {
+    id: 2,
+    code: "MODULE 2 • CH. 3",
+    title: "Financial Ratios & DuPont Identity",
+    summary: "Standardized financial statement analysis across Liquidity, Solvency, Asset Turnover, Profitability, and the 3-factor DuPont decomposition of Return on Equity (ROE).",
+    formulas: [
+      "Current Ratio = Current Assets / Current Liabilities",
+      "Quick (Acid-Test) Ratio = (Current Assets − Inventory) / Current Liabilities",
+      "Total Asset Turnover (TAT) = Sales / Total Assets",
+      "Equity Multiplier (EM) = Total Assets / Total Equity = 1 + (Total Debt / Total Equity)",
+      "DuPont ROE = Profit Margin × Total Asset Turnover × Equity Multiplier",
+      "ROA = Profit Margin × Total Asset Turnover"
+    ],
+    traps: [
+      "Quick Ratio excludes Inventory because inventory is the least liquid current asset.",
+      "Given Debt-to-Equity (D/E), convert to Equity Multiplier via EM = 1 + D/E before applying DuPont.",
+      "High ROE fueled solely by an elevated Equity Multiplier indicates financial leverage risk rather than operational superiority."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m2-p1",
+        title: "Decomposing ROE with DuPont",
+        question: "Two firms both report an ROE of 18%. How does the DuPont Identity help an analyst tell which firm has a safer, higher-quality business model?",
+        hint: "Contrast operational efficiency (Profit Margin & Asset Turnover) against financial leverage (Equity Multiplier).",
+        modelAnswer: "DuPont splits ROE into Profit Margin (pricing power/cost control), Total Asset Turnover (sales efficiency per asset dollar), and Equity Multiplier (debt leverage). A firm achieving 18% ROE through high margins and turnover is operationally strong, whereas one relying on a huge Equity Multiplier is magnifying returns with heavy debt risk."
+      }
+    ]
+  },
+  {
+    id: 3,
+    code: "MODULE 3 • CH. 5 & 6",
+    title: "Time Value of Money, Annuities & EAR",
+    summary: "Compounding, discounting, ordinary annuities vs. annuities due, constant and growing perpetuities, delayed cash flows, APR vs. EAR conversions, and loan amortization.",
+    formulas: [
+      "FV = PV × (1 + r)^t   |   PV = FV / (1 + r)^t",
+      "Ordinary Annuity PV = C × [1 − (1 + r)^(−t)] / r",
+      "Annuity Due Value = Ordinary Annuity Value × (1 + r)",
+      "Perpetuity PV = C / r   |   Growing Perpetuity PV = C1 / (r − g)",
+      "EAR = (1 + APR / m)^m − 1   |   Continuous EAR = e^(APR) − 1"
+    ],
+    traps: [
+      "A perpetuity formula PV = C / r values the stream ONE period BEFORE the first payment. A perpetuity starting at Year t discounts back (t − 1) years!",
+      "Always match cash flow frequency with rate frequency (e.g., monthly payments require monthly rate APR/12 and N = years × 12).",
+      "On the TI BA-II Plus, PV and FV must have opposite cash-flow signs (+ vs −) to avoid Error 5."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m3-p1",
+        title: "Delayed Perpetuity Timing Trap",
+        question: "If a perpetuity pays $1,000 per year forever starting in Year 5, why do we discount C/r back by 4 years instead of 5 years?",
+        hint: "Explain where the standard perpetuity formula PV = C/r anchors in time.",
+        modelAnswer: "The standard perpetuity formula PV = C/r assumes the first payment arrives one period from today (at t = 1). Therefore, applying C/r to a stream starting at Year 5 computes its lump-sum value as of Year 4 (one year prior to the first check), requiring only 4 years of discounting back to t = 0."
+      },
+      {
+        id: "m3-p2",
+        title: "APR vs. Effective Annual Rate (EAR)",
+        question: "Why does a credit card quoting 18% APR compounded monthly actually cost more than 18% over a full year?",
+        hint: "Explain intra-year compounding and interest-on-interest.",
+        modelAnswer: "APR is just a simple quoted rate (1.5% per month × 12). Because unpaid interest is added to the balance at the end of each month, you pay interest on prior months' interest—pushing the true Effective Annual Rate (EAR) up to (1.015)^12 − 1 = 19.56%."
+      }
+    ]
+  },
+  {
+    id: 4,
+    code: "MODULE 4 • CH. 7",
+    title: "Bond Valuation, YTM & Fisher Effect",
+    summary: "Pricing coupon and zero-coupon bonds, Yield to Maturity (YTM), interest rate sensitivity, discount vs. premium bonds, Clean vs. Dirty prices, and the Fisher Equation.",
+    formulas: [
+      "Bond Price = C × [1 − (1 + r)^(−t)] / r + F / (1 + r)^t",
+      "Semiannual Bond: PMT = (Coupon Rate × 1000)/2, N = Years × 2, YTM = 2 × (I/Y)",
+      "Dirty (Invoice) Price = Clean Quoted Price + Accrued Interest",
+      "Fisher Equation: (1 + R_nominal) = (1 + r_real) × (1 + h_inflation)"
+    ],
+    traps: [
+      "For semiannual bonds, double N, halve PMT, and ALWAYS multiply the calculator's solved I/Y by 2 to state annual YTM.",
+      "Inverse Price-Yield Law: When market YTM rises above the Coupon Rate, the bond sells at a DISCOUNT (< $1,000).",
+      "Longer-maturity bonds and lower-coupon bonds have higher duration and suffer greater percentage price drops when rates rise."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m4-p1",
+        title: "Why Bond Prices Fall When Yields Rise",
+        question: "Explain intuitively why an existing 5% coupon bond must drop below its $1,000 par value if market interest rates suddenly jump to 7%.",
+        hint: "Compare the existing bond's fixed cash flows against newly issued bonds.",
+        modelAnswer: "Because the existing bond's coupon payments are locked at $50/year while new $1,000 bonds pay $70/year, no rational investor would pay $1,000 for the older bond. Its market price must fall below par until the capital gain at maturity compensates buyers for the lower coupon, yielding 7% total."
+      }
+    ]
+  },
+  {
+    id: 5,
+    code: "MODULE 5 • CH. 8",
+    title: "Equity Valuation & Dividend Discount Model",
+    summary: "Valuing common and preferred shares via the Dividend Discount Model (DDM), multi-stage non-constant growth, required return decomposition, and corporate voting rules.",
+    formulas: [
+      "Zero-Growth / Preferred Stock: P0 = D / r",
+      "Constant Growth DDM: P0 = D1 / (r − g) = [D0 × (1 + g)] / (r − g)",
+      "Total Required Return: r = (D1 / P0) + g = Dividend Yield + Capital Gains Yield",
+      "Cumulative Voting Min Shares for 1 Seat = [Total Shares / (Seats + 1)] + 1"
+    ],
+    traps: [
+      "Distinguish D0 ('just paid'—exclude from P0, multiply by 1+g for D1) vs. D1 ('expected next year').",
+      "Constant growth DDM fails if g ≥ r (produces nonsense infinite or negative prices).",
+      "In two-stage growth models, discount explicit dividends individually, then anchor the terminal horizon price P_T = D_(T+1)/(r − g) at Year T."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m5-p1",
+        title: "Why g Must Be Less Than r in DDM",
+        question: "In the Gordon Growth Model P0 = D1 / (r − g), what happens economically and mathematically if a company's dividend growth rate g exceeds the discount rate r forever?",
+        hint: "Think about the size of future discounted cash flows and firm size relative to the global economy.",
+        modelAnswer: "Mathematically, if g ≥ r, each future discounted dividend grows larger or stays constant forever, making the infinite sum diverge to infinity. Economically, no firm can grow faster than the overall economy forever without eventually swallowing the entire world economy."
+      }
+    ]
+  },
+  {
+    id: 6,
+    code: "MODULE 6 • CH. 9",
+    title: "NPV, IRR & Capital Budgeting Rules",
+    summary: "Evaluating capital investment decisions using Net Present Value (NPV), Internal Rate of Return (IRR), Profitability Index (PI), Payback Period, and AAR.",
+    formulas: [
+      "NPV = −CF0 + Σ [CFt / (1 + r)^t]",
+      "IRR: Discount rate r* such that NPV = 0",
+      "Profitability Index (PI) = PV(Future Cash Flows) / Initial Cost = 1 + (NPV / Cost)",
+      "Accept Rule: Independent projects with NPV > 0, IRR > r, or PI > 1.0"
+    ],
+    traps: [
+      "For mutually exclusive projects of different scale or cash-flow timing, ALWAYS choose the project with higher NPV—never higher IRR!",
+      "Non-conventional cash flows (multiple sign changes, e.g., −, +, −) produce multiple IRRs; rely solely on NPV.",
+      "Under soft capital rationing (fixed budget cap), rank independent positive-NPV projects by Profitability Index (PI)."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m6-p1",
+        title: "Why NPV Beats IRR on Scale",
+        question: "Project A costs $10 and returns $20 tomorrow (100% IRR, +$9 NPV). Project B costs $1,000 and returns $1,500 tomorrow (50% IRR, +$400 NPV). If they are mutually exclusive, why does Prof. Choi insist on NPV?",
+        hint: "Focus on total shareholder dollar wealth created rather than percentage efficiency.",
+        modelAnswer: "Shareholders buy groceries with dollars, not percentages. Because the projects are mutually exclusive, picking the 100% IRR project only adds $9 of net wealth, whereas picking Project B creates $400 of net present value above the cost of capital."
+      }
+    ]
+  },
+  {
+    id: 7,
+    code: "MODULE 7 • CH. 11",
+    title: "Project Cash Flows & Break-Even Analysis",
+    summary: "Incremental project cash flows, sunk costs, opportunity costs, side effects (erosion), MACRS depreciation tax shields, salvage value after-tax cash flow, and break-even levels.",
+    formulas: [
+      "After-Tax Salvage Value = Salvage Price − Tax Rate × (Salvage Price − Book Value)",
+      "Project OCF = (Sales − Variable Costs − Fixed Costs − Dep)(1 − T) + Dep",
+      "Accounting Break-Even Q = (Fixed Costs + Depreciation) / (Price − Variable Cost)",
+      "Cash Break-Even Q = Fixed Costs / (Price − Variable Cost)"
+    ],
+    traps: [
+      "EXCLUDE sunk costs (already spent R&D/consulting fees), INCLUDE opportunity costs (forgone rent/resale) and erosion.",
+      "At Accounting Break-Even, Net Income = 0 and OCF = Depreciation, meaning project NPV is strictly NEGATIVE!",
+      "Recover 100% of cumulative Net Working Capital (+NWC) as a cash inflow in the final year of the project."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m7-p1",
+        title: "Why Accounting Break-Even Has Negative NPV",
+        question: "If a new factory hits its exact Accounting Break-Even sales volume every single year (Net Income = $0), why is the project's Net Present Value guaranteed to be negative?",
+        hint: "Consider what Operating Cash Flow equals when Net Income is zero and compare it to the time value of money.",
+        modelAnswer: "When Net Income is $0, Operating Cash Flow equals only Depreciation, so over the project's life the cumulative cash inflows merely return your original upfront cost dollar-for-dollar with zero return on capital. Once discounted at r > 0, the present value is less than the initial cost, yielding a negative NPV."
+      }
+    ]
+  },
+  {
+    id: 8,
+    code: "MODULE 8 • CH. 12 & 13",
+    title: "Risk, Return, CAPM & Market Efficiency",
+    summary: "Historical arithmetic vs. geometric returns, sample variance (n − 1), systematic vs. unsystematic risk, portfolio beta, CAPM Security Market Line (SML), Jensen's Alpha, and EMH.",
+    formulas: [
+      "Sample Variance s² = Σ(Ri − R_avg)² / (n − 1)   |   Std Dev s = √s²",
+      "Geometric Avg Return = [(1 + R1)(1 + R2)...(1 + Rn)]^(1/n) − 1",
+      "Portfolio Beta β_P = Σ (wi × βi)",
+      "CAPM Required Return: E(Ri) = Rf + βi × [E(Rm) − Rf]",
+      "Jensen's Alpha (α) = Expected/Actual Return − CAPM Required Return"
+    ],
+    traps: [
+      "ALWAYS divide by (n − 1) for historical sample variance (Excel VAR.S)—dividing by n is a classic exam trap.",
+      "Distinguish Expected Market Return E(Rm) from Market Risk Premium [E(Rm) − Rf].",
+      "Positive Alpha (α > 0) means the stock plots ABOVE the SML and is UNDERPRICED (buy opportunity)."
+    ],
+    feynmanPrompts: [
+      {
+        id: "m8-p1",
+        title: "Why Only Systematic Risk Is Rewarded",
+        question: "Why does CAPM ignore a company's firm-specific (unsystematic) risk and price expected returns solely based on Beta (systematic risk)?",
+        hint: "Explain diversification and why capital markets do not pay extra for avoidable risk.",
+        modelAnswer: "Investors can eliminate firm-specific risks—like a factory strike or product recall—virtually for free simply by holding a diversified portfolio of many stocks. Because unsystematic risk can be diversified away, competitive markets offer zero risk premium for bearing it; only broad market-wide systematic risk (Beta) earns higher expected return."
+      }
+    ]
+  }
+];
+
+// ============================================================================
+// 3. PROCEDURAL QUANTITATIVE PROBLEM GENERATOR (ALL 8 MODULES)
+// ============================================================================
+let currentDrillProblem = null;
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function generateQuantProblem() {
+  const modId = appState.activeModuleId || 1;
+  let prob = null;
+
+  if (modId === 1) {
+    const ebit = randInt(400, 950) * 10;
+    const dep = randInt(80, 220) * 10;
+    const taxRate = [21, 25, 30][randInt(0, 2)];
+    const interest = randInt(40, 120) * 10;
+    const taxes = Math.round((ebit - interest) * (taxRate / 100));
+    const ocf = ebit + dep - taxes;
+    const trapNoDep = ebit - taxes;
+    const trapSubInt = ebit - interest + dep - taxes;
+    prob = {
+      topic: "Ch. 2 • Operating Cash Flow (OCF)",
+      text: `A firm reports EBIT of $${ebit.toLocaleString()}, Depreciation of $${dep.toLocaleString()}, Interest Expense of $${interest.toLocaleString()}, and Taxes of $${taxes.toLocaleString()}. Compute Operating Cash Flow (OCF) in dollars.`,
+      suffix: "$",
+      answer: ocf,
+      tolerance: 1,
+      traps: [
+        { val: trapSubInt, msg: "EXAM TRAP DETECTED: You subtracted Interest Expense! Interest is a financing flow (CF to Creditors), NOT an operating cash outflow." },
+        { val: trapNoDep, msg: "EXAM TRAP DETECTED: You forgot to add back non-cash Depreciation!" }
+      ],
+      formulaSteps: [
+        `1. Identify Formula: OCF = EBIT + Depreciation − Taxes`,
+        `2. Ignore Interest Expense ($${interest.toLocaleString()}), as it belongs in Cash Flow to Creditors.`,
+        `3. OCF = $${ebit.toLocaleString()} + $${dep.toLocaleString()} − $${taxes.toLocaleString()} = $${ocf.toLocaleString()}`
+      ],
+      baiiSteps: [
+        `${ebit} [+] ${dep} [−] ${taxes} [=] ${ocf}`,
+        `Verify: Do NOT include Interest ($${interest}) in OCF.`
+      ],
+      calcLoad: null
+    };
+  } else if (modId === 2) {
+    const pm = (randInt(55, 140) / 10).toFixed(1);
+    const tat = (randInt(11, 24) / 10).toFixed(2);
+    const de = (randInt(4, 15) / 10).toFixed(2);
+    const em = 1 + Number(de);
+    const roe = Number(((Number(pm) / 100) * Number(tat) * em * 100).toFixed(2));
+    const trapUsedDe = Number(((Number(pm) / 100) * Number(tat) * Number(de) * 100).toFixed(2));
+    prob = {
+      topic: "Ch. 3 • DuPont Identity & ROE",
+      text: `A firm has a Profit Margin of ${pm}%, Total Asset Turnover of ${tat}x, and a Debt-to-Equity (D/E) ratio of ${de}. Using the DuPont Identity, calculate Return on Equity (ROE) as a percentage.`,
+      suffix: "%",
+      answer: roe,
+      tolerance: 0.15,
+      traps: [
+        { val: trapUsedDe, msg: "EXAM TRAP DETECTED: You multiplied by Debt-to-Equity directly! Equity Multiplier = 1 + D/E." }
+      ],
+      formulaSteps: [
+        `1. Convert D/E to Equity Multiplier: EM = 1 + ${de} = ${em.toFixed(2)}`,
+        `2. DuPont Identity: ROE = Profit Margin × Total Asset Turnover × Equity Multiplier`,
+        `3. ROE = ${pm}% × ${tat} × ${em.toFixed(2)} = ${roe}%`
+      ],
+      baiiSteps: [
+        `1 [+] ${de} [=] ${em.toFixed(2)} (Equity Multiplier)`,
+        `[×] ${pm} [×] ${tat} [=] ${roe}%`
+      ],
+      calcLoad: null
+    };
+  } else if (modId === 3) {
+    const pmt = randInt(25, 85) * 100;
+    const r = randInt(5, 11);
+    const startYr = randInt(4, 8);
+    const pvAtTMinus1 = pmt / (r / 100);
+    const pv0 = Number((pvAtTMinus1 / Math.pow(1 + r / 100, startYr - 1)).toFixed(2));
+    const trapDiscountT = Number((pvAtTMinus1 / Math.pow(1 + r / 100, startYr)).toFixed(2));
+    prob = {
+      topic: "Ch. 6 • Delayed Perpetuity Valuation",
+      text: `An endowment will pay $${pmt.toLocaleString()} per year forever, with the FIRST payment occurring at Year ${startYr}. If the discount rate is ${r}%, what is the Present Value today (t = 0)?`,
+      suffix: "$",
+      answer: pv0,
+      tolerance: 2,
+      traps: [
+        { val: trapDiscountT, msg: `EXAM TRAP DETECTED: You discounted back ${startYr} years! Because C/r anchors at Year ${startYr - 1}, discount back (t − 1) = ${startYr - 1} years.` }
+      ],
+      formulaSteps: [
+        `1. Value perpetuity 1 period before first cash flow (at Year ${startYr - 1}): PV_${startYr - 1} = $${pmt.toLocaleString()} / ${(r / 100).toFixed(2)} = $${pvAtTMinus1.toLocaleString(undefined, { maximumFractionDigits: 2 })}`,
+        `2. Discount lump sum from Year ${startYr - 1} back to t = 0: PV_0 = $${pvAtTMinus1.toFixed(2)} / (1.${String(r).padStart(2, "0")})^${startYr - 1} = $${pv0.toLocaleString()}`
+      ],
+      baiiSteps: [
+        `Step 1: ${pmt} [÷] ${(r / 100).toFixed(2)} [=] ${pvAtTMinus1.toFixed(2)}`,
+        `Step 2: [CLR TVM] | ${startYr - 1} [N] | ${r} [I/Y] | ${pvAtTMinus1.toFixed(2)} [+/−] [FV] | [CPT] [PV] → ${pv0}`
+      ],
+      calcLoad: { N: startYr - 1, IY: r, PV: 0, PMT: 0, FV: -Number(pvAtTMinus1.toFixed(2)) }
+    };
+  } else if (modId === 4) {
+    const cRate = randInt(4, 9);
+    const ytm = randInt(5, 11);
+    const years = randInt(6, 15);
+    const n = years * 2;
+    const iy = ytm / 2;
+    const pmt = (1000 * (cRate / 100)) / 2;
+    const rDec = iy / 100;
+    const price = Number((pmt * ((1 - Math.pow(1 + rDec, -n)) / rDec) + 1000 / Math.pow(1 + rDec, n)).toFixed(2));
+    const annualPrice = Number(((cRate * 10) * ((1 - Math.pow(1 + ytm / 100, -years)) / (ytm / 100)) + 1000 / Math.pow(1 + ytm / 100, years)).toFixed(2));
+    prob = {
+      topic: "Ch. 7 • Semiannual Corporate Bond Pricing",
+      text: `A $1,000 par corporate bond pays a ${cRate}% coupon rate semiannually and matures in ${years} years. If the market Yield to Maturity (YTM) is ${ytm}%, what is the bond's current dollar price?`,
+      suffix: "$",
+      answer: price,
+      tolerance: 1,
+      traps: [
+        { val: annualPrice, msg: "EXAM TRAP DETECTED: You priced the bond annually! Semiannual bonds require N = Years × 2, PMT = Coupon/2, and I/Y = YTM/2." }
+      ],
+      formulaSteps: [
+        `1. Adjust to semiannual periods: N = ${years} × 2 = ${n}, I/Y = ${ytm}% / 2 = ${iy}%, PMT = ($1,000 × ${cRate}%)/2 = $${pmt}`,
+        `2. PV = $${pmt} × [1 − (1 + ${rDec})^(${-n})] / ${rDec} + $1,000 / (1 + ${rDec})^${n} = $${price.toFixed(2)}`
+      ],
+      baiiSteps: [
+        `[CLR TVM] → ${n} [N] → ${iy} [I/Y] → ${pmt} [PMT] → 1000 [FV] → [CPT] [PV] → −${price.toFixed(2)}`
+      ],
+      calcLoad: { N: n, IY: iy, PV: 0, PMT: pmt, FV: 1000 }
+    };
+  } else if (modId === 5) {
+    const d0 = Number((randInt(15, 45) / 10).toFixed(2));
+    const g = randInt(2, 5);
+    const r = randInt(9, 14);
+    const d1 = Number((d0 * (1 + g / 100)).toFixed(4));
+    const p0 = Number((d1 / ((r - g) / 100)).toFixed(2));
+    const trapUsedD0 = Number((d0 / ((r - g) / 100)).toFixed(2));
+    prob = {
+      topic: "Ch. 8 • Constant Growth DDM",
+      text: `A company JUST PAID an annual dividend (D0) of $${d0.toFixed(2)} per share. Dividends are expected to grow at ${g}% per year indefinitely. If the required return on equity is ${r}%, what is the intrinsic stock price today (P0)?`,
+      suffix: "$",
+      answer: p0,
+      tolerance: 0.25,
+      traps: [
+        { val: trapUsedD0, msg: "EXAM TRAP DETECTED: You plugged D0 ('just paid') into the numerator! Gordon Growth requires D1 = D0 × (1 + g)." }
+      ],
+      formulaSteps: [
+        `1. Compute next year's expected dividend: D1 = $${d0.toFixed(2)} × (1 + ${(g / 100).toFixed(2)}) = $${d1.toFixed(3)}`,
+        `2. Gordon Growth Model: P0 = D1 / (r − g) = $${d1.toFixed(3)} / (${(r / 100).toFixed(2)} − ${(g / 100).toFixed(2)}) = $${p0.toFixed(2)}`
+      ],
+      baiiSteps: [
+        `${d0.toFixed(2)} [×] 1.${String(g).padStart(2, "0")} [=] ${d1.toFixed(3)} (D1)`,
+        `[÷] ${( (r - g) / 100 ).toFixed(2)} [=] $${p0.toFixed(2)}`
+      ],
+      calcLoad: null
+    };
+  } else if (modId === 6) {
+    const cf0 = randInt(120, 260) * 100;
+    const cf1 = randInt(55, 95) * 100;
+    const cf2 = randInt(65, 110) * 100;
+    const cf3 = randInt(75, 120) * 100;
+    const r = randInt(8, 13);
+    const rDec = r / 100;
+    const npv = Number((-cf0 + cf1 / (1 + rDec) + cf2 / Math.pow(1 + rDec, 2) + cf3 / Math.pow(1 + rDec, 3)).toFixed(2));
+    prob = {
+      topic: "Ch. 9 • Net Present Value (NPV)",
+      text: `A project requires an upfront investment of $${cf0.toLocaleString()} at t = 0 and generates cash inflows of $${cf1.toLocaleString()} (Year 1), $${cf2.toLocaleString()} (Year 2), and $${cf3.toLocaleString()} (Year 3). At a ${r}% cost of capital, compute the project's NPV.`,
+      suffix: "$",
+      answer: npv,
+      tolerance: 2,
+      traps: [],
+      formulaSteps: [
+        `1. Discount each inflow at ${r}%: PV1 = $${(cf1 / (1 + rDec)).toFixed(2)}, PV2 = $${(cf2 / Math.pow(1 + rDec, 2)).toFixed(2)}, PV3 = $${(cf3 / Math.pow(1 + rDec, 3)).toFixed(2)}`,
+        `2. Sum discounted inflows and subtract CF0: NPV = −$${cf0.toLocaleString()} + $${(npv + cf0).toFixed(2)} = $${npv.toFixed(2)}`
+      ],
+      baiiSteps: [
+        `[CF] → CF0 = −${cf0} → C01 = ${cf1} → C02 = ${cf2} → C03 = ${cf3}`,
+        `[NPV] → I = ${r} → [↓] [CPT] → ${npv.toFixed(2)}`
+      ],
+      calcLoad: null
+    };
+  } else if (modId === 7) {
+    const fc = randInt(80, 180) * 1000;
+    const dep = randInt(30, 70) * 1000;
+    const price = randInt(45, 95);
+    const vc = randInt(18, price - 12);
+    const contrib = price - vc;
+    const qBe = Math.round((fc + dep) / contrib);
+    const cashBe = Math.round(fc / contrib);
+    prob = {
+      topic: "Ch. 11 • Accounting Break-Even Volume",
+      text: `A project has annual Fixed Costs of $${fc.toLocaleString()}, annual Depreciation of $${dep.toLocaleString()}, a unit selling price of $${price}, and variable cost of $${vc}/unit. Compute the Accounting Break-Even quantity (in units).`,
+      suffix: "units",
+      answer: qBe,
+      tolerance: 1,
+      traps: [
+        { val: cashBe, msg: "EXAM TRAP DETECTED: You omitted Depreciation—that gives Cash Break-Even, whereas Accounting Break-Even sets Net Income = 0 (requiring Fixed Costs + Depreciation)." }
+      ],
+      formulaSteps: [
+        `1. Unit Contribution Margin = Price − Variable Cost = $${price} − $${vc} = $${contrib}/unit`,
+        `2. Accounting Break-Even Q = (Fixed Costs + Depreciation) / Contribution Margin`,
+        `3. Q_BE = ($${fc.toLocaleString()} + $${dep.toLocaleString()}) / $${contrib} = ${qBe.toLocaleString()} units`
+      ],
+      baiiSteps: [
+        `${fc} [+] ${dep} [=] ${fc + dep} [÷] ${contrib} [=] ${qBe} units`
+      ],
+      calcLoad: null
+    };
+  } else {
+    const rf = Number((randInt(25, 45) / 10).toFixed(1));
+    const rm = Number((randInt(85, 125) / 10).toFixed(1));
+    const beta = Number((randInt(7, 18) / 10).toFixed(2));
+    const mrp = Number((rm - rf).toFixed(2));
+    const capm = Number((rf + beta * mrp).toFixed(2));
+    const trapUsedRmAsMrp = Number((rf + beta * rm).toFixed(2));
+    prob = {
+      topic: "Ch. 13 • CAPM Expected Return",
+      text: `The risk-free Treasury rate is ${rf}%, and the EXPECTED MARKET RETURN E(Rm) is ${rm}%. If a stock has a Beta of ${beta}, compute its CAPM required return as a percentage.`,
+      suffix: "%",
+      answer: capm,
+      tolerance: 0.1,
+      traps: [
+        { val: trapUsedRmAsMrp, msg: "EXAM TRAP DETECTED: You multiplied Beta by E(Rm) instead of the Market Risk Premium [E(Rm) − Rf]!" }
+      ],
+      formulaSteps: [
+        `1. Compute Market Risk Premium: E(Rm) − Rf = ${rm}% − ${rf}% = ${mrp.toFixed(1)}%`,
+        `2. Apply CAPM: E(Ri) = ${rf}% + ${beta} × (${mrp.toFixed(1)}%) = ${capm}%`
+      ],
+      baiiSteps: [
+        `${rm} [−] ${rf} [=] ${mrp.toFixed(1)} [×] ${beta} [+] ${rf} [=] ${capm}%`
+      ],
+      calcLoad: null
+    };
+  }
+
+  currentDrillProblem = prob;
+  document.getElementById("drillTopicTag").textContent = prob.topic;
+  document.getElementById("drillProblemText").textContent = prob.text;
+  document.getElementById("drillSuffixLabel").textContent = prob.suffix;
+  document.getElementById("drillUserAnswer").value = "";
+  document.getElementById("drillFeedbackBox").classList.add("hidden");
+}
+
+function checkQuantAnswer() {
+  if (!currentDrillProblem) return;
+  const raw = parseFloat(document.getElementById("drillUserAnswer").value);
+  if (isNaN(raw)) {
+    showToast("Enter a numeric value first.");
+    return;
+  }
+
+  const diff = Math.abs(raw - currentDrillProblem.answer);
+  const isCorrect = diff <= currentDrillProblem.tolerance;
+  const banner = document.getElementById("drillResultBanner");
+
+  if (isCorrect) {
+    appState.streak = (appState.streak || 0) + 1;
+    appState.moduleMastery[appState.activeModuleId] = Math.min(100, (appState.moduleMastery[appState.activeModuleId] || 0) + 12);
+    saveState();
+    renderSidebarModules();
+    updateModuleHeader();
+
+    banner.className = "p-4 rounded-xl border bg-[#EBF2E8] border-[#B6CEAE] text-[#2D4A36] text-xs sm:text-sm";
+    banner.innerHTML = `<strong>✓ Verified Exact (${currentDrillProblem.answer} ${currentDrillProblem.suffix})!</strong> Your calculation aligns with Prof. Choi's rubric. Mastery boosted.`;
+  } else {
+    appState.streak = 0;
+    const trapHit = currentDrillProblem.traps.find(t => Math.abs(raw - t.val) <= currentDrillProblem.tolerance * 1.5);
+    const trapMsg = trapHit ? trapHit.msg : `Expected ${currentDrillProblem.answer} ${currentDrillProblem.suffix} (you entered ${raw}). Review the formula steps below.`;
+
+    appState.mistakes.unshift({
+      module: currentDrillProblem.topic,
+      prompt: currentDrillProblem.text,
+      note: trapMsg,
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+    });
+    saveState();
+
+    banner.className = "p-4 rounded-xl border bg-[#FAF0EC] border-[#E6C7BC] text-[#8C3D26] text-xs sm:text-sm";
+    banner.innerHTML = `<strong>✕ Discrepancy Detected:</strong> ${trapMsg}`;
+  }
+
+  revealDrillSolution();
+}
+
+function revealDrillSolution() {
+  if (!currentDrillProblem) return;
+  document.getElementById("drillFeedbackBox").classList.remove("hidden");
+  document.getElementById("drillFormulaSteps").innerHTML = currentDrillProblem.formulaSteps.map(s => `<div>${s}</div>`).join("");
+  document.getElementById("drillBaiiSteps").innerHTML = currentDrillProblem.baiiSteps.map(s => `<div>${s}</div>`).join("");
+}
+
+function loadDrillIntoCalc() {
+  if (!currentDrillProblem || !currentDrillProblem.calcLoad) {
+    toggleCalcDrawer(true);
+    showToast("Opened TI BA-II Plus Simulator.");
+    return;
+  }
+  const c = currentDrillProblem.calcLoad;
+  calcRegs = { N: c.N, IY: c.IY, PV: c.PV, PMT: c.PMT, FV: c.FV };
+  updateCalcRegistersUI();
+  toggleCalcDrawer(true);
+  showToast("Loaded TVM registers into TI BA-II Plus.");
+}
+
+// ============================================================================
+// 4. STRICT FEYNMAN DEFENSE LAB (AI-GRADED + DETERMINISTIC RUBRIC FALLBACK)
+// ============================================================================
+let activeFeynmanPromptIndex = 0;
+
+function populateFeynmanPrompts() {
+  const mod = MODULES.find(m => m.id === appState.activeModuleId) || MODULES[0];
+  const sel = document.getElementById("feynmanPromptSelect");
+  sel.innerHTML = mod.feynmanPrompts.map((p, idx) => `<option value="${idx}">${p.title}</option>`).join("");
+  activeFeynmanPromptIndex = 0;
+  selectFeynmanPrompt(0);
+}
+
+function selectFeynmanPrompt(idx) {
+  activeFeynmanPromptIndex = Number(idx) || 0;
+  const mod = MODULES.find(m => m.id === appState.activeModuleId) || MODULES[0];
+  const p = mod.feynmanPrompts[activeFeynmanPromptIndex] || mod.feynmanPrompts[0];
+  document.getElementById("feynmanQuestionText").textContent = p.question;
+  document.getElementById("feynmanRubricHint").textContent = `Key Intuition Targets: ${p.hint}`;
+  document.getElementById("feynmanFeedbackPanel").classList.add("hidden");
+}
+
+function nextFeynmanPrompt() {
+  const mod = MODULES.find(m => m.id === appState.activeModuleId) || MODULES[0];
+  const nextIdx = (activeFeynmanPromptIndex + 1) % mod.feynmanPrompts.length;
+  document.getElementById("feynmanPromptSelect").value = nextIdx;
+  selectFeynmanPrompt(nextIdx);
+}
+
+function updateFeynmanWordCount() {
+  const txt = document.getElementById("feynmanAnswerInput").value.trim();
+  const words = txt ? txt.split(/\s+/).length : 0;
+  document.getElementById("feynmanWordCount").textContent = `${words} words`;
+}
+
+function clearFeynmanInput() {
+  document.getElementById("feynmanAnswerInput").value = "";
+  updateFeynmanWordCount();
+  document.getElementById("feynmanFeedbackPanel").classList.add("hidden");
+}
+
+async function gradeFeynmanDefense() {
+  const answer = document.getElementById("feynmanAnswerInput").value.trim();
+  if (answer.split(/\s+/).length < 8) {
+    showToast("Write at least 8–10 words explaining the causal mechanism.");
+    return;
+  }
+
+  const mod = MODULES.find(m => m.id === appState.activeModuleId) || MODULES[0];
+  const promptObj = mod.feynmanPrompts[activeFeynmanPromptIndex] || mod.feynmanPrompts[0];
+  const btn = document.getElementById("submitFeynmanBtn");
+  btn.disabled = true;
+  btn.textContent = "Grading Defense...";
+
+  let result = null;
+  try {
+    const apiKey = "";
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    const payload = {
+      contents: [{
+        parts: [{
+          text: `You are Prof. Albert Choi's strict FIN 3080 TA. Grade this student's Feynman explanation on a strict 0-100 scale (4 pillars x 25 pts: clarity, intuition, precision, jargon).
+Module: ${mod.code} - ${mod.title}
+Prompt: ${promptObj.question}
+Target Concepts: ${promptObj.hint}
+Student Answer: "${answer}"`
+        }]
+      }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            clarity: { type: "INTEGER" },
+            intuition: { type: "INTEGER" },
+            precision: { type: "INTEGER" },
+            jargon: { type: "INTEGER" },
+            critique: { type: "STRING" },
+            followUp: { type: "STRING" }
+          },
+          required: ["clarity", "intuition", "precision", "jargon", "critique", "followUp"]
+        }
+      }
+    };
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (raw) result = JSON.parse(raw);
+    }
+  } catch (e) {
+    result = null;
+  }
+
+  if (!result) {
+    const keywords = promptObj.hint.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/).filter(w => w.length > 4);
+    const ansLower = answer.toLowerCase();
+    const hits = keywords.filter(k => ansLower.includes(k)).length;
+    const ratio = keywords.length ? Math.min(1, hits / Math.max(3, keywords.length * 0.55)) : 0.7;
+    const lenBonus = Math.min(5, Math.floor(answer.split(/\s+/).length / 10));
+    const base = Math.round(14 + ratio * 7 + lenBonus * 0.4);
+    result = {
+      clarity: Math.min(25, base + 1),
+      intuition: Math.min(25, base),
+      precision: Math.min(25, Math.max(12, base - 1)),
+      jargon: Math.min(25, base),
+      critique: ratio >= 0.75
+        ? "Strong causal explanation linking the underlying cash flow and valuation mechanics in plain English."
+        : `Good start, but strengthen your causal link around: ${promptObj.hint}. Explicitly trace how cash timing or risk drives the outcome.`,
+      followUp: "Follow-up check: What happens to your conclusion if interest rates or cash-flow timing shifts by one period?"
+    };
+  }
+
+  const total = result.clarity + result.intuition + result.precision + result.jargon;
+  const passed = total >= 85;
+
+  document.getElementById("feynmanFeedbackPanel").classList.remove("hidden");
+  document.getElementById("feynmanTotalScore").textContent = total;
+  document.getElementById("rubricClarity").textContent = `${result.clarity} / 25`;
+  document.getElementById("rubricIntuition").textContent = `${result.intuition} / 25`;
+  document.getElementById("rubricPrecision").textContent = `${result.precision} / 25`;
+  document.getElementById("rubricJargon").textContent = `${result.jargon} / 25`;
+  document.getElementById("feynmanCritiqueText").textContent = result.critique;
+  document.getElementById("feynmanModelAnswerText").textContent = result.followUp;
+
+  const badge = document.getElementById("feynmanVerdictBadge");
+  const circle = document.getElementById("feynmanScoreCircle");
+
+  if (passed) {
+    badge.className = "inline-block px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold uppercase mb-1 bg-[#EBF2E8] text-[#335C41] border border-[#B6CEAE]";
+    badge.textContent = "PASSED (≥ 85%) • MASTERY UNLOCKED";
+    circle.className = "w-14 h-14 rounded-xl flex flex-col items-center justify-center font-mono font-bold text-lg border border-[#4A7C59] text-[#335C41] bg-[#EBF2E8] tabular-nums";
+    document.getElementById("feynmanModelAnswerText").textContent = promptObj.modelAnswer;
+
+    if (!appState.feynmanPassedIds.includes(promptObj.id)) {
+      appState.feynmanPassedIds.push(promptObj.id);
+    }
+    appState.streak = (appState.streak || 0) + 1;
+    appState.moduleMastery[mod.id] = Math.min(100, (appState.moduleMastery[mod.id] || 0) + 25);
+    saveState();
+    renderSidebarModules();
+    updateModuleHeader();
+  } else {
+    badge.className = "inline-block px-2 py-0.5 rounded-md text-[11px] font-mono font-semibold uppercase mb-1 bg-[#FAF3E1] text-[#9E6B1E] border border-[#E5CF9B]";
+    badge.textContent = "REVISION REQUIRED (< 85%)";
+    circle.className = "w-14 h-14 rounded-xl flex flex-col items-center justify-center font-mono font-bold text-lg border border-[#D49A42] text-[#9E6B1E] bg-[#FAF3E1] tabular-nums";
+    document.getElementById("feynmanModelAnswerText").textContent = "🔒 Gold-Standard Answer locked until you score ≥ 85/100. Refine your explanation using the critique on the left.";
+  }
+
+  btn.disabled = false;
+  btn.textContent = "Submit for Strict Grading";
+}
+
+// ============================================================================
+// 5. SM-2 SPACED REPETITION FLASHCARDS ENGINE
+// ============================================================================
+const FLASHCARDS_DB = [
+  { id: "fc-1", moduleId: 1, front: "Write the Operating Cash Flow (OCF) formula.", back: "OCF = EBIT + Depreciation − Taxes", trap: "Never subtract Interest Expense in OCF." },
+  { id: "fc-2", moduleId: 1, front: "How does an increase in Net Working Capital (+ΔNWC) affect CFFA?", back: "It reduces Cash Flow from Assets (−ΔNWC) because cash is tied up in inventory and receivables.", trap: "CFFA = OCF − NCS − ΔNWC." },
+  { id: "fc-3", moduleId: 2, front: "State the 3-factor DuPont Identity for ROE.", back: "ROE = Profit Margin × Total Asset Turnover × Equity Multiplier", trap: "Equity Multiplier = Total Assets / Total Equity = 1 + D/E." },
+  { id: "fc-4", moduleId: 2, front: "Why does the Quick Ratio exclude Inventory?", back: "Inventory is the least liquid current asset and may require steep discounts to liquidate quickly.", trap: "Quick Ratio = (Current Assets − Inventory) / Current Liabilities." },
+  { id: "fc-5", moduleId: 3, front: "How do you convert an Ordinary Annuity PV into an Annuity Due PV?", back: "Multiply the Ordinary Annuity PV by (1 + r).", trap: "Annuity Due cash flows occur one period earlier (at t = 0)." },
+  { id: "fc-6", moduleId: 3, front: "What is the Effective Annual Rate (EAR) formula for m compounding periods?", back: "EAR = (1 + APR / m)^m − 1", trap: "For continuous compounding, EAR = e^(APR) − 1." },
+  { id: "fc-7", moduleId: 4, front: "When does a bond trade at a Discount vs. a Premium?", back: "Discount (Price < $1,000) when YTM > Coupon Rate; Premium (Price > $1,000) when YTM < Coupon Rate.", trap: "Always double semiannual solved I/Y to report annual YTM." },
+  { id: "fc-8", moduleId: 4, front: "State the exact Fisher Equation.", back: "(1 + R_nominal) = (1 + r_real) × (1 + h_inflation)", trap: "Exact r = (1 + R)/(1 + h) − 1, not merely R − h." },
+  { id: "fc-9", moduleId: 5, front: "State the Constant Growth Dividend Discount Model (DDM).", back: "P0 = D1 / (r − g), where D1 = D0 × (1 + g)", trap: "Requires r > g and uses next year's dividend D1." },
+  { id: "fc-10", moduleId: 6, front: "Why does NPV dominate IRR for mutually exclusive projects?", back: "NPV directly measures total dollar wealth added and assumes reinvestment at the cost of capital r.", trap: "IRR can mislead when projects differ in initial scale or cash-flow timing." },
+  { id: "fc-11", moduleId: 7, front: "What is After-Tax Salvage Value when selling equipment?", back: "After-Tax Salvage = Salvage Price − T × (Salvage Price − Book Value)", trap: "If Salvage < Book Value, the tax loss creates a positive tax refund!" },
+  { id: "fc-12", moduleId: 8, front: "State the CAPM Security Market Line (SML) equation.", back: "E(Ri) = Rf + βi × [E(Rm) − Rf]", trap: "Positive Alpha (Actual > CAPM) means the asset plots above the SML and is underpriced." }
+];
+
+let fcQueue = [];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function initFlashcardQueue() {
+  const allMods = document.getElementById("fcAllModulesToggle")?.checked;
+  fcQueue = allMods
+    ? [...FLASHCARDS_DB]
+    : FLASHCARDS_DB.filter(c => c.moduleId === appState.activeModuleId);
+  if (!fcQueue.length) fcQueue = [...FLASHCARDS_DB];
+  fcIndex = 0;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  if (!fcQueue.length) return;
+  const card = fcQueue[fcIndex % fcQueue.length];
+  const mod = MODULES.find(m => m.id === card.moduleId) || MODULES[0];
+  fcFlipped = false;
+
+  document.getElementById("fcQueueStats").textContent = `Card ${(fcIndex % fcQueue.length) + 1} of ${fcQueue.length}`;
+  document.getElementById("fcCardModuleTag").textContent = mod.code;
+  document.getElementById("fcSideIndicator").textContent = "FRONT • CLICK OR [SPACE] TO FLIP";
+  document.getElementById("fcFrontText").textContent = card.front;
+  document.getElementById("fcBackText").textContent = card.back;
+  document.getElementById("fcTrapNote").textContent = `Exam Trap: ${card.trap}`;
+  document.getElementById("fcBackContainer").classList.add("hidden");
+
+  const meta = appState.fcProgress[card.id];
+  document.getElementById("fcIntervalInfo").textContent = meta
+    ? `SM-2 Interval: ${meta.interval}d • Reps: ${meta.reps}`
+    : "SM-2 Status: New Card";
+}
+
+function flipFlashcard() {
+  fcFlipped = !fcFlipped;
+  const back = document.getElementById("fcBackContainer");
+  if (fcFlipped) {
+    back.classList.remove("hidden");
+    document.getElementById("fcSideIndicator").textContent = "BACK • RATE RECALL [1–4]";
+  } else {
+    back.classList.add("hidden");
+    document.getElementById("fcSideIndicator").textContent = "FRONT • CLICK OR [SPACE] TO FLIP";
+  }
+}
+
+function rateFlashcard(rating) {
+  if (!fcQueue.length) return;
+  const card = fcQueue[fcIndex % fcQueue.length];
+  const prev = appState.fcProgress[card.id] || { reps: 0, interval: 0, ease: 2.5 };
+
+  if (rating === 1) {
+    prev.reps = 0;
+    prev.interval = 0;
+  } else {
+    prev.reps += 1;
+    prev.interval = rating === 2 ? 0.5 : rating === 3 ? Math.max(1, prev.reps * 2) : Math.max(4, prev.reps * 4);
+    appState.moduleMastery[card.moduleId] = Math.min(100, (appState.moduleMastery[card.moduleId] || 0) + 5);
+  }
+  appState.fcProgress[card.id] = prev;
+  saveState();
+  renderSidebarModules();
+  updateModuleHeader();
+
+  fcIndex = (fcIndex + 1) % fcQueue.length;
+  renderFlashcard();
+}
+
+// ============================================================================
+// 6. "SPOT THE FLAW" FORENSIC AUDIT CHALLENGES
+// ============================================================================
+const FLAW_CHALLENGES = [
+  {
+    moduleId: 1,
+    prompt: "Compute Operating Cash Flow (OCF) given Sales = $500, Costs = $300, Depreciation = $50, Interest = $20, and Tax Rate = 20%.",
+    steps: [
+      "Step 1: EBIT = Sales ($500) − Costs ($300) − Depreciation ($50) = $150.",
+      "Step 2: Taxable Income = EBIT ($150) − Interest ($20) = $130, so Taxes = 20% × $130 = $26.",
+      "Step 3: OCF = EBIT ($150) − Interest ($20) + Depreciation ($50) − Taxes ($26) = $154."
+    ],
+    flawIdx: 2,
+    explanation: "Step 3 incorrectly subtracts Interest ($20) inside OCF! While Interest reduces Taxable Income and Taxes in Step 2, OCF = EBIT + Depreciation − Taxes = $150 + $50 − $26 = $174."
+  },
+  {
+    moduleId: 3,
+    prompt: "Value a perpetuity paying $400/year forever starting at Year 6 when the discount rate is 8%.",
+    steps: [
+      "Step 1: Compute the perpetuity lump sum using C / r = $400 / 0.08 = $5,000.",
+      "Step 2: Because the first payment occurs at Year 6, discount $5,000 back 6 years to t = 0.",
+      "Step 3: PV0 = $5,000 / (1.08)^6 = $3,150.85."
+    ],
+    flawIdx: 1,
+    explanation: "Step 2 discounts back 6 years instead of 5! Because PV = C/r anchors one year before the first payment (at Year 5), PV0 = $5,000 / (1.08)^5 = $3,402.92."
+  },
+  {
+    moduleId: 4,
+    prompt: "A 10-year, 6% semiannual coupon bond ($1,000 par) trades at $925. Compute its annual Yield to Maturity (YTM).",
+    steps: [
+      "Step 1: Set N = 20 semiannual periods, PMT = $30, PV = −925, and FV = 1000.",
+      "Step 2: Press [CPT] [I/Y] on the TI BA-II Plus to obtain I/Y = 3.53%.",
+      "Step 3: Conclude that the bond's annual Yield to Maturity is 3.53%."
+    ],
+    flawIdx: 2,
+    explanation: "Step 3 forgets to annualize! Because N = 20 and PMT = $30 are semiannual, I/Y = 3.53% is the 6-month yield. Annual YTM = 2 × 3.53% = 7.06%."
+  },
+  {
+    moduleId: 8,
+    prompt: "Compute the sample variance of annual returns: +10%, −5%, and +25%.",
+    steps: [
+      "Step 1: Arithmetic Mean Return = (10% − 5% + 25%) / 3 = 10%.",
+      "Step 2: Sum of squared deviations = (0.10 − 0.10)² + (−0.05 − 0.10)² + (0.25 − 0.10)² = 0 + 0.0225 + 0.0225 = 0.0450.",
+      "Step 3: Sample Variance s² = 0.0450 / 3 = 0.0150 (Std Dev = 12.25%)."
+    ],
+    flawIdx: 2,
+    explanation: "Step 3 divides by n = 3 instead of (n − 1) = 2! Historical sample variance requires (n − 1) degrees of freedom: s² = 0.0450 / 2 = 0.0225 (Std Dev = 15.00%)."
+  }
+];
+
+let flawIdxCurrent = 0;
+
+function renderFlawChallenge() {
+  const modChallenges = FLAW_CHALLENGES.filter(f => f.moduleId === appState.activeModuleId);
+  const pool = modChallenges.length ? modChallenges : FLAW_CHALLENGES;
+  const item = pool[flawIdxCurrent % pool.length];
+
+  document.getElementById("flawProblemPrompt").textContent = item.prompt;
+  document.getElementById("flawFeedbackPanel").classList.add("hidden");
+
+  const container = document.getElementById("flawStepsContainer");
+  container.innerHTML = item.steps.map((stepText, idx) => `
+    <button onclick="evaluateFlawPick(${idx}, ${item.flawIdx}, \`${item.explanation.replace(/`/g, "'")}\`)" class="w-full text-left p-3.5 rounded-xl bg-[#F8F3E8] hover:bg-[#EFE6D4] border border-[#DFD4BE] hover:border-[#4A7C59] text-xs sm:text-sm font-mono text-[#2F362B] transition">
+      ${stepText}
+    </button>
+  `).join("");
+}
+
+function nextFlawChallenge() {
+  flawIdxCurrent += 1;
+  renderFlawChallenge();
+}
+
+function evaluateFlawPick(picked, correct, explanation) {
+  const panel = document.getElementById("flawFeedbackPanel");
+  panel.classList.remove("hidden");
+  if (picked === correct) {
+    appState.moduleMastery[appState.activeModuleId] = Math.min(100, (appState.moduleMastery[appState.activeModuleId] || 0) + 12);
+    saveState();
+    renderSidebarModules();
+    updateModuleHeader();
+    panel.className = "mt-5 p-4 rounded-xl border bg-[#EBF2E8] border-[#B6CEAE] text-[#2D4A36] text-xs sm:text-sm";
+    panel.innerHTML = `<strong>✓ Flaw Caught!</strong> ${explanation}`;
+  } else {
+    panel.className = "mt-5 p-4 rounded-xl border bg-[#FAF0EC] border-[#E6C7BC] text-[#8C3D26] text-xs sm:text-sm";
+    panel.innerHTML = `<strong>✕ Not that step.</strong> Look closely at Step ${correct + 1}: ${explanation}`;
+  }
+}
+
+// ============================================================================
+// 7. CUMULATIVE TIMED EXAM SIMULATOR
+// ============================================================================
+const EXAM_BANK = [
+  { mod: "Ch. 2", q: "Which of the following is excluded from Operating Cash Flow (OCF)?", opts: ["Depreciation", "Current Taxes", "Interest Expense", "EBIT"], ans: 2, exp: "Interest Expense is a financing cash flow (Cash Flow to Creditors), never subtracted in OCF." },
+  { mod: "Ch. 3", q: "If a firm has a Debt-to-Equity ratio of 0.80, what is its Equity Multiplier?", opts: ["0.80", "1.25", "1.80", "0.20"], ans: 2, exp: "Equity Multiplier = Total Assets / Total Equity = 1 + D/E = 1 + 0.80 = 1.80." },
+  { mod: "Ch. 5", q: "Compared to an identical Ordinary Annuity, an Annuity Due has a Present Value that is:", opts: ["Equal", "Higher by a factor of (1 + r)", "Lower by a factor of (1 + r)", "Higher by r% squared"], ans: 1, exp: "Annuity Due payments arrive one period sooner, multiplying PV by (1 + r)." },
+  { mod: "Ch. 6", q: "Which interest rate must be used to compare loans with different compounding frequencies?", opts: ["APR", "Coupon Rate", "Effective Annual Rate (EAR)", "Current Yield"], ans: 2, exp: "EAR incorporates intra-year compounding for true apples-to-apples comparison." },
+  { mod: "Ch. 7", q: "A bond has a 6% coupon rate and a 7.5% Yield to Maturity. The bond must sell at:", opts: ["Par ($1,000)", "A Discount (< $1,000)", "A Premium (> $1,000)", "Zero value"], ans: 1, exp: "When YTM > Coupon Rate, the bond trades below Par at a discount." },
+  { mod: "Ch. 8", q: "A stock just paid D0 = $2.00 and grows at 4% forever. If r = 12%, P0 equals:", opts: ["$25.00", "$26.00", "$16.67", "$20.80"], ans: 1, exp: "D1 = $2.00 × 1.04 = $2.08; P0 = $2.08 / (0.12 − 0.04) = $26.00." },
+  { mod: "Ch. 9", q: "When evaluating two mutually exclusive projects of different scale, always select the project with:", opts: ["Higher IRR", "Shorter Payback", "Higher NPV", "Higher AAR"], ans: 2, exp: "NPV measures total dollar wealth created and avoids IRR scale/timing distortions." },
+  { mod: "Ch. 11", q: "At a project's Accounting Break-Even sales volume, project NPV is:", opts: ["Zero", "Positive", "Strictly Negative", "Equal to Depreciation"], ans: 2, exp: "At Accounting Break-Even, Net Income = 0 and OCF = Depreciation, failing to recover the time value of the initial cost." },
+  { mod: "Ch. 12", q: "Historical sample variance divides the sum of squared return deviations by:", opts: ["n", "n − 1", "n + 1", "√n"], ans: 1, exp: "Sample variance uses (n − 1) degrees of freedom." },
+  { mod: "Ch. 13", q: "A stock plots ABOVE the Security Market Line (SML). This indicates the stock has:", opts: ["Negative Alpha and is overpriced", "Positive Alpha and is underpriced", "Zero Beta", "Zero systematic risk"], ans: 1, exp: "Plotting above the SML means Expected Return > CAPM Required Return (α > 0), making it underpriced." }
+];
+
+let examSession = { questions: [], answers: {}, timerId: null, remainingSec: 0 };
+
+function startCumulativeExam(count) {
+  const pool = [];
+  for (let i = 0; i < count; i++) {
+    pool.push(EXAM_BANK[i % EXAM_BANK.length]);
+  }
+  examSession = {
+    questions: pool,
+    answers: {},
+    remainingSec: count === 10 ? 15 * 60 : count === 20 ? 35 * 60 : 55 * 60,
+    timerId: null
+  };
+
+  document.getElementById("examSetupScreen").classList.add("hidden");
+  document.getElementById("examReportScreen").classList.add("hidden");
+  document.getElementById("examActiveScreen").classList.remove("hidden");
+  renderExamQuestions();
+  updateExamHud();
+
+  clearInterval(examSession.timerId);
+  examSession.timerId = setInterval(() => {
+    examSession.remainingSec = Math.max(0, examSession.remainingSec - 1);
+    updateExamHud();
+    if (examSession.remainingSec === 0) submitCumulativeExam();
+  }, 1000);
+}
+
+function updateExamHud() {
+  const answered = Object.keys(examSession.answers).length;
+  document.getElementById("examProgressText").textContent = `Answered: ${answered} / ${examSession.questions.length}`;
+  const m = Math.floor(examSession.remainingSec / 60);
+  const s = examSession.remainingSec % 60;
+  document.getElementById("examTimerDisplay").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function renderExamQuestions() {
+  const container = document.getElementById("examQuestionsContainer");
+  container.innerHTML = examSession.questions.map((item, qIdx) => `
+    <div class="p-4 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE] space-y-3">
+      <div class="flex items-center justify-between text-xs font-mono">
+        <span class="text-[#335C41] font-bold">Q${qIdx + 1} • ${item.mod}</span>
+      </div>
+      <p class="text-sm font-semibold text-[#2F362B]">${item.q}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        ${item.opts.map((opt, oIdx) => `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#FFFDF8] hover:bg-[#EFE6D4] border border-[#DFD4BE] cursor-pointer text-xs text-[#2F362B]">
+            <input type="radio" name="exam-q-${qIdx}" onchange="recordExamChoice(${qIdx}, ${oIdx})" class="text-[#4A7C59] border-[#C8BCA4]">
+            <span>${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function recordExamChoice(qIdx, oIdx) {
+  examSession.answers[qIdx] = oIdx;
+  updateExamHud();
+}
+
+function submitCumulativeExam() {
+  clearInterval(examSession.timerId);
+  document.getElementById("examActiveScreen").classList.add("hidden");
+  document.getElementById("examReportScreen").classList.remove("hidden");
+
+  let correct = 0;
+  const reviewHtml = examSession.questions.map((item, idx) => {
+    const picked = examSession.answers[idx];
+    const ok = picked === item.ans;
+    if (ok) correct += 1;
+    else {
+      appState.mistakes.unshift({
+        module: item.mod,
+        prompt: item.q,
+        note: `Correct: ${item.opts[item.ans]} — ${item.exp}`,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+    }
+    return `
+      <div class="p-3.5 rounded-xl border ${ok ? "bg-[#EBF2E8] border-[#B6CEAE]" : "bg-[#FAF0EC] border-[#E6C7BC]"} text-xs space-y-1">
+        <div class="font-mono font-bold ${ok ? "text-[#335C41]" : "text-[#A84D32]"}">Q${idx + 1} (${item.mod}) • ${ok ? "CORRECT" : "MISSED"}</div>
+        <div class="text-[#2F362B] font-semibold">${item.q}</div>
+        <div class="text-[#4D5645]">Answer: <strong>${item.opts[item.ans]}</strong> — ${item.exp}</div>
+      </div>
+    `;
+  }).join("");
+
+  saveState();
+  const pct = Math.round((correct / examSession.questions.length) * 100);
+  document.getElementById("examFinalScoreHeadline").textContent = `Score: ${pct}% (${correct} / ${examSession.questions.length})`;
+  document.getElementById("examFinalVerdict").textContent = pct >= 80
+    ? "Strong exam readiness across Prof. Choi's quantitative and conceptual checkpoints."
+    : "Missed items have been exported to your Mistake Log for targeted review.";
+  document.getElementById("examDetailedReview").innerHTML = reviewHtml;
+}
+
+function resetExamToSetup() {
+  document.getElementById("examReportScreen").classList.add("hidden");
+  document.getElementById("examActiveScreen").classList.add("hidden");
+  document.getElementById("examSetupScreen").classList.remove("hidden");
+}
+
+// ============================================================================
+// 8. INTERACTIVE SVG QUANTITATIVE VISUALIZERS
+// ============================================================================
+let activeVizType = "tvm";
+let vizParams = { rate: 8, years: 20, beta: 1.2 };
+
+function toggleVisualizerPanel() {
+  const el = document.getElementById("visualizerDrawer");
+  el.classList.toggle("hidden");
+  if (!el.classList.contains("hidden")) renderVisualizer();
+}
+
+function setVizType(type) {
+  activeVizType = type;
+  document.querySelectorAll(".viz-tab").forEach(btn => {
+    btn.className = "viz-tab px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FFFDF8] text-[#4D5645] border border-[#D8CCB4]";
+  });
+  const activeBtn = document.getElementById(`vizTab-${type}`);
+  if (activeBtn) {
+    activeBtn.className = "viz-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#4A7C59] text-[#FFFDF8]";
+  }
+  renderVisualizer();
+}
+
+function renderVisualizer() {
+  const controls = document.getElementById("vizControls");
+  const svg = document.getElementById("mainVisualizerSvg");
+  const insight = document.getElementById("vizInsightBox");
+  if (!controls || !svg) return;
+
+  if (activeVizType === "tvm") {
+    document.getElementById("vizTitle").textContent = "Compound vs. Simple Interest Growth ($1,000 Principal)";
+    controls.innerHTML = `
+      <div>
+        <label class="text-[11px] font-mono text-[#666E5E]">Interest Rate (r): <strong class="text-[#335C41]">${vizParams.rate}%</strong></label>
+        <input type="range" min="2" max="18" value="${vizParams.rate}" oninput="vizParams.rate=Number(this.value);renderVisualizer()" class="w-full accent-[#4A7C59] mt-1">
+      </div>
+      <div>
+        <label class="text-[11px] font-mono text-[#666E5E]">Horizon (t): <strong class="text-[#A84D32]">${vizParams.years} yrs</strong></label>
+        <input type="range" min="5" max="40" value="${vizParams.years}" oninput="vizParams.years=Number(this.value);renderVisualizer()" class="w-full accent-[#C86D51] mt-1">
+      </div>
+      <div class="text-xs font-mono text-[#4D5645] flex items-center">Moss: Compound FV • Terracotta: Simple</div>
+    `;
+    const r = vizParams.rate / 100;
+    const T = vizParams.years;
+    const maxVal = 1000 * Math.pow(1 + r, T);
+    let compPts = [];
+    let simpPts = [];
+    for (let t = 0; t <= T; t++) {
+      const x = 60 + (t / T) * 700;
+      const yComp = 245 - ((1000 * Math.pow(1 + r, t)) / maxVal) * 205;
+      const ySimp = 245 - ((1000 * (1 + r * t)) / maxVal) * 205;
+      compPts.push(`${x.toFixed(1)},${yComp.toFixed(1)}`);
+      simpPts.push(`${x.toFixed(1)},${ySimp.toFixed(1)}`);
+    }
+    svg.innerHTML = `
+      <line x1="60" y1="245" x2="760" y2="245" stroke="#C8BCA4" />
+      <line x1="60" y1="30" x2="60" y2="245" stroke="#C8BCA4" />
+      <polyline fill="none" stroke="#C86D51" stroke-width="2.5" stroke-dasharray="5,4" points="${simpPts.join(" ")}" />
+      <polyline fill="none" stroke="#4A7C59" stroke-width="3" points="${compPts.join(" ")}" />
+      <text x="65" y="25" fill="#2D4A36" font-size="11" font-family="monospace">Compound FV: $${maxVal.toFixed(0)}</text>
+    `;
+    const simpEnd = 1000 * (1 + r * T);
+    insight.textContent = `Interest-on-Interest Advantage at Year ${T}: $${(maxVal - simpEnd).toFixed(2)} extra wealth over simple interest.`;
+  } else if (activeVizType === "bond") {
+    document.getElementById("vizTitle").textContent = "Bond Price Convexity vs. Market YTM (8% Coupon, 15-Yr Par $1,000)";
+    controls.innerHTML = `
+      <div class="col-span-2">
+        <label class="text-[11px] font-mono text-[#666E5E]">Market YTM: <strong class="text-[#335C41]">${vizParams.rate}%</strong> (Coupon Fixed at 8%)</label>
+        <input type="range" min="2" max="16" value="${vizParams.rate}" oninput="vizParams.rate=Number(this.value);renderVisualizer()" class="w-full accent-[#4A7C59] mt-1">
+      </div>
+      <div class="text-xs font-mono text-[#4D5645] flex items-center">Par Line = $1,000 at 8% YTM</div>
+    `;
+    const bondPriceAt = (y) => {
+      const r = y / 100;
+      return 80 * ((1 - Math.pow(1 + r, -15)) / r) + 1000 / Math.pow(1 + r, 15);
+    };
+    const pts = [];
+    for (let y = 2; y <= 16; y += 0.5) {
+      const x = 60 + ((y - 2) / 14) * 700;
+      const p = bondPriceAt(y);
+      const py = 245 - ((p - 450) / 1350) * 210;
+      pts.push(`${x.toFixed(1)},${py.toFixed(1)}`);
+    }
+    const curP = bondPriceAt(vizParams.rate);
+    const curX = 60 + ((vizParams.rate - 2) / 14) * 700;
+    const curY = 245 - ((curP - 450) / 1350) * 210;
+    svg.innerHTML = `
+      <line x1="60" y1="245" x2="760" y2="245" stroke="#C8BCA4" />
+      <line x1="60" y1="30" x2="60" y2="245" stroke="#C8BCA4" />
+      <polyline fill="none" stroke="#4A7C59" stroke-width="3" points="${pts.join(" ")}" />
+      <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6" fill="#C86D51" />
+    `;
+    insight.textContent = `At YTM = ${vizParams.rate}%, Bond Price = $${curP.toFixed(2)} (${curP > 1000 ? "PREMIUM BOND" : curP < 1000 ? "DISCOUNT BOND" : "PAR BOND"}).`;
+  } else if (activeVizType === "normal") {
+    document.getElementById("vizTitle").textContent = "Normal Return Distribution (±1σ = 68%, ±2σ = 95%, ±3σ = 99.7%)";
+    controls.innerHTML = `<div class="col-span-3 text-xs font-mono text-[#4D5645]">Bell Curve Probability Density for Historical Stock Returns (μ = 12%, σ = 20%)</div>`;
+    const pts = [];
+    for (let z = -3.5; z <= 3.5; z += 0.1) {
+      const x = 400 + z * 95;
+      const y = 240 - Math.exp(-0.5 * z * z) * 195;
+      pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+    }
+    svg.innerHTML = `
+      <line x1="60" y1="240" x2="740" y2="240" stroke="#C8BCA4" />
+      <line x1="400" y1="35" x2="400" y2="240" stroke="#C86D51" stroke-dasharray="4,4" />
+      <polyline fill="none" stroke="#4A7C59" stroke-width="3" points="${pts.join(" ")}" />
+      <text x="385" y="260" fill="#2D4A36" font-size="11" font-family="monospace">μ = 12%</text>
+    `;
+    insight.textContent = `68.26% of annual returns fall within ±1σ [−8%, +32%]; 95.44% fall within ±2σ [−28%, +52%].`;
+  } else {
+    document.getElementById("vizTitle").textContent = "CAPM Security Market Line (Rf = 4%, E(Rm) = 11%)";
+    controls.innerHTML = `
+      <div class="col-span-2">
+        <label class="text-[11px] font-mono text-[#666E5E]">Stock Beta (β): <strong class="text-[#335C41]">${vizParams.beta.toFixed(2)}</strong></label>
+        <input type="range" min="0" max="2.2" step="0.1" value="${vizParams.beta}" oninput="vizParams.beta=Number(this.value);renderVisualizer()" class="w-full accent-[#4A7C59] mt-1">
+      </div>
+      <div class="text-xs font-mono text-[#4D5645] flex items-center">SML Slope = Market Risk Premium (7%)</div>
+    `;
+    const reqRet = 4 + vizParams.beta * 7;
+    const x1 = 80, y1 = 240 - (4 / 22) * 195;
+    const x2 = 740, y2 = 240 - ((4 + 2.2 * 7) / 22) * 195;
+    const px = 80 + (vizParams.beta / 2.2) * 660;
+    const py = 240 - (reqRet / 22) * 195;
+    svg.innerHTML = `
+      <line x1="80" y1="240" x2="740" y2="240" stroke="#C8BCA4" />
+      <line x1="80" y1="30" x2="80" y2="240" stroke="#C8BCA4" />
+      <line x1="${x1}" y1="${y1.toFixed(1)}" x2="${x2}" y2="${y2.toFixed(1)}" stroke="#5C8EAD" stroke-width="3" />
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" fill="#C86D51" />
+    `;
+    insight.textContent = `At β = ${vizParams.beta.toFixed(2)}, CAPM Required Return = 4% + ${vizParams.beta.toFixed(2)} × (11% − 4%) = ${reqRet.toFixed(2)}%.`;
+  }
+}
+
+// ============================================================================
+// 9. TI BA-II PLUS CALCULATOR SIMULATOR ENGINE
+// ============================================================================
+let calcDisplay = "0";
+let calcBuffer = null;
+let calcPendingOp = null;
+let calcResetNext = false;
+let calcCptActive = false;
+let calcRegs = { N: 0, IY: 0, PV: 0, PMT: 0, FV: 0 };
+
+function toggleCalcDrawer(forceOpen) {
+  const drawer = document.getElementById("baiiCalcDrawer");
+  if (!drawer) return;
+  if (forceOpen === true) drawer.classList.remove("hidden");
+  else if (forceOpen === false) drawer.classList.add("hidden");
+  else drawer.classList.toggle("hidden");
+}
+
+function updateCalcDisplay(val, label) {
+  document.getElementById("calcMainDisplay").textContent = val;
+  if (label) document.getElementById("calcRegLabel").textContent = label;
+}
+
+function updateCalcRegistersUI() {
+  ["N", "IY", "PV", "PMT", "FV"].forEach(k => {
+    const el = document.getElementById(`reg-${k}`);
+    if (el) el.textContent = Number(calcRegs[k]).toFixed(2).replace(/\.00$/, "");
+  });
+}
+
+function calcDigit(d) {
+  if (calcResetNext) {
+    calcDisplay = d === "." ? "0." : d;
+    calcResetNext = false;
+  } else {
+    if (d === "." && calcDisplay.includes(".")) return;
+    calcDisplay = calcDisplay === "0" && d !== "." ? d : calcDisplay + d;
+  }
+  updateCalcDisplay(calcDisplay, calcCptActive ? "CPT READY" : "ENTRY");
+}
+
+function calcNegate() {
+  if (calcDisplay === "0") return;
+  calcDisplay = calcDisplay.startsWith("-") ? calcDisplay.slice(1) : "-" + calcDisplay;
+  updateCalcDisplay(calcDisplay);
+}
+
+function calcClearEntry() {
+  calcDisplay = "0";
+  calcCptActive = false;
+  updateCalcDisplay("0.00", "READY");
+}
+
+function calcClearTvm() {
+  calcRegs = { N: 0, IY: 0, PV: 0, PMT: 0, FV: 0 };
+  calcCptActive = false;
+  updateCalcRegistersUI();
+  updateCalcDisplay("0.00", "TVM CLEARED");
+}
+
+function calcOp(op) {
+  calcBuffer = parseFloat(calcDisplay);
+  calcPendingOp = op;
+  calcResetNext = true;
+}
+
+function calcEquals() {
+  if (calcPendingOp === null || calcBuffer === null) return;
+  const cur = parseFloat(calcDisplay);
+  let res = cur;
+  if (calcPendingOp === "+") res = calcBuffer + cur;
+  if (calcPendingOp === "-") res = calcBuffer - cur;
+  if (calcPendingOp === "*") res = calcBuffer * cur;
+  if (calcPendingOp === "/") res = cur === 0 ? 0 : calcBuffer / cur;
+  calcDisplay = String(Number(res.toFixed(6)));
+  calcPendingOp = null;
+  calcBuffer = null;
+  calcResetNext = true;
+  updateCalcDisplay(calcDisplay, "RESULT");
+}
+
+function calcPressCpt() {
+  calcCptActive = !calcCptActive;
+  updateCalcDisplay(calcDisplay, calcCptActive ? "CPT ACTIVE" : "READY");
+}
+
+function calcTvmKey(reg) {
+  if (!calcCptActive) {
+    calcRegs[reg] = parseFloat(calcDisplay) || 0;
+    calcResetNext = true;
+    updateCalcRegistersUI();
+    updateCalcDisplay(calcRegs[reg].toFixed(2), `${reg} =`);
+    return;
+  }
+
+  calcCptActive = false;
+  const { N, IY, PV, PMT, FV } = calcRegs;
+  const r = IY / 100;
+  let solved = 0;
+
+  if (reg === "FV") {
+    solved = r === 0
+      ? -(PV + PMT * N)
+      : -(PV * Math.pow(1 + r, N) + PMT * ((Math.pow(1 + r, N) - 1) / r));
+  } else if (reg === "PV") {
+    solved = r === 0
+      ? -(FV + PMT * N)
+      : -(FV / Math.pow(1 + r, N) + PMT * ((1 - Math.pow(1 + r, -N)) / r));
+  } else if (reg === "PMT") {
+    solved = r === 0
+      ? -(PV + FV) / (N || 1)
+      : -(PV + FV / Math.pow(1 + r, N)) / ((1 - Math.pow(1 + r, -N)) / r);
+  } else if (reg === "N") {
+    if (PMT === 0 && PV !== 0 && FV !== 0) {
+      solved = Math.log(-FV / PV) / Math.log(1 + r);
+    } else {
+      solved = N;
+    }
+  } else if (reg === "IY") {
+    let low = -0.5, high = 2.0;
+    for (let i = 0; i < 60; i++) {
+      const mid = (low + high) / 2;
+      const f = mid === 0
+        ? PV + PMT * N + FV
+        : PV * Math.pow(1 + mid, N) + PMT * ((Math.pow(1 + mid, N) - 1) / mid) + FV;
+      if ((PV < 0 && f < 0) || (PV > 0 && f > 0)) low = mid;
+      else high = mid;
+    }
+    solved = ((low + high) / 2) * 100;
+  }
+
+  calcRegs[reg] = Number(solved.toFixed(4));
+  calcDisplay = String(Number(solved.toFixed(4)));
+  calcResetNext = true;
+  updateCalcRegistersUI();
+  updateCalcDisplay(solved.toFixed(2), `${reg}* =`);
+}
+
+// ============================================================================
+// 10. NAVIGATION, SIDEBAR, HUD & MODALS
+// ============================================================================
+function renderSidebarModules() {
+  const container = document.getElementById("moduleListContainer");
+  if (!container) return;
+  container.innerHTML = MODULES.map(m => {
+    const active = m.id === appState.activeModuleId;
+    const pct = appState.moduleMastery[m.id] || 0;
+    return `
+      <button onclick="selectModule(${m.id})" class="w-full text-left p-3 rounded-xl border transition ${active ? "bg-[#FFFDF8] border-[#4A7C59] shadow-sm" : "bg-[#FAF6EE]/80 border-[#DFD4BE] hover:border-[#9FB396]"}">
+        <div class="flex items-center justify-between text-[10px] font-mono">
+          <span class="${active ? "text-[#335C41] font-bold" : "text-[#666E5E]"}">${m.code}</span>
+          <span class="text-[#3D4537] font-semibold tabular-nums">${pct}%</span>
+        </div>
+        <div class="text-xs font-bold text-[#2F362B] mt-0.5 truncate">${m.title}</div>
+        <div class="w-full h-1.5 bg-[#E6DEC8] rounded-full mt-2 overflow-hidden">
+          <div class="h-full bg-[#4A7C59] rounded-full" style="width:${pct}%"></div>
+        </div>
+      </button>
+    `;
+  }).join("");
+}
+
+function updateModuleHeader() {
+  const mod = MODULES.find(m => m.id === appState.activeModuleId) || MODULES[0];
+  const pct = appState.moduleMastery[mod.id] || 0;
+  document.getElementById("activeModuleBadge").textContent = mod.code;
+  document.getElementById("activeModuleStatus").textContent = `Mastery: ${pct}%`;
+  document.getElementById("activeModuleTitle").textContent = mod.title;
+  document.getElementById("activeModuleSummary").textContent = mod.summary;
+
+  document.getElementById("moduleFormulasList").innerHTML = mod.formulas.map(f => `<li class="p-2.5 rounded-lg bg-[#FFFDF8] border border-[#E3D9C4]">${f}</li>`).join("");
+  document.getElementById("moduleTrapsList").innerHTML = mod.traps.map(t => `<li class="p-2.5 rounded-lg bg-[#FFFDF8] border border-[#E6C7BC]">• ${t}</li>`).join("");
+}
+
+function selectModule(id) {
+  appState.activeModuleId = id;
+  saveState();
+  renderSidebarModules();
+  updateModuleHeader();
+  populateFeynmanPrompts();
+  generateQuantProblem();
+  initFlashcardQueue();
+  renderFlawChallenge();
+  document.getElementById("curriculumSidebar")?.classList.add("-translate-x-full");
+}
+
+function switchMode(mode) {
+  appState.activeMode = mode;
+  saveState();
+
+  document.querySelectorAll(".mode-view").forEach(v => v.classList.add("hidden"));
+  document.getElementById(`view-${mode}`)?.classList.remove("hidden");
+
+  document.querySelectorAll(".mode-tab").forEach(btn => {
+    btn.className = "mode-tab flex flex-col items-start p-3.5 rounded-2xl border text-left transition bg-[#F7F1E5] border-[#DDD3BE] hover:border-[#9FB396]";
+  });
+  const activeTab = document.getElementById(`modeBtn-${mode}`);
+  if (activeTab) {
+    activeTab.className = "mode-tab flex flex-col items-start p-3.5 rounded-2xl border text-left transition bg-[#FFFDF8] border-[#4A7C59] ring-1 ring-[#4A7C59]/30 shadow-sm";
+  }
+
+  if (mode === "drill" && !currentDrillProblem) generateQuantProblem();
+  if (mode === "flashcards") initFlashcardQueue();
+  if (mode === "flaw") renderFlawChallenge();
+}
+
+function toggleLectureReference() {
+  document.getElementById("lectureReferenceDrawer")?.classList.toggle("hidden");
+}
+
+function updateGlobalHud() {
+  document.getElementById("globalStreakDisplay").textContent = `${appState.streak || 0} Passes`;
+  const vals = Object.values(appState.moduleMastery || {});
+  const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : 0;
+  const cleared = vals.filter(v => v >= 80).length;
+
+  document.getElementById("globalMasteryPct").textContent = `${avg}%`;
+  document.getElementById("globalMasterySub").textContent = `${cleared} / 8 Cleared`;
+  const ring = document.getElementById("globalMasteryRing");
+  if (ring) {
+    const circ = 87.96;
+    ring.style.strokeDashoffset = circ - (avg / 100) * circ;
+  }
+
+  document.getElementById("mistakeCountBadge").textContent = (appState.mistakes || []).length;
+  document.getElementById("glossaryCountBadge").textContent = (appState.glossaryHistory || []).length;
+  const totalBoxes = (appState.blindBoxRewards || []).length + (appState.unopenedBoxes || 0);
+  const boxBadge = document.getElementById("blindBoxCountBadge");
+  if (boxBadge) boxBadge.textContent = totalBoxes;
+  const popBoxCount = document.getElementById("popoverBlindBoxCount");
+  if (popBoxCount) popBoxCount.textContent = `${totalBoxes} Boxes`;
+}
+
+function openWeakSpotModal() {
+  const modal = document.getElementById("weakSpotModal");
+  modal.classList.remove("hidden");
+  const list = document.getElementById("mistakeLogList");
+  const items = appState.mistakes || [];
+  if (!items.length) {
+    list.innerHTML = `<div class="text-center py-8 text-xs text-[#666E5E]">Zero unresolved mistakes logged. Keep defending concepts and drilling!</div>`;
+    return;
+  }
+  list.innerHTML = items.map(m => `
+    <div class="p-3.5 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE] space-y-1 text-xs">
+      <div class="flex items-center justify-between font-mono text-[11px]">
+        <span class="text-[#A84D32] font-bold">${m.module}</span>
+        <span class="text-[#666E5E]">${m.time}</span>
+      </div>
+      <div class="text-[#2F362B] font-semibold">${m.prompt}</div>
+      <div class="text-[#4D5645]">${m.note}</div>
+    </div>
+  `).join("");
+}
+
+function closeWeakSpotModal() {
+  document.getElementById("weakSpotModal")?.classList.add("hidden");
+}
+
+function clearMistakeLog() {
+  appState.mistakes = [];
+  saveState();
+  openWeakSpotModal();
+}
+
+function resetProgressPrompt() {
+  appState = {
+    activeModuleId: 1,
+    activeMode: "feynman",
+    streak: 0,
+    moduleMastery: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0 },
+    feynmanPassedIds: [],
+    fcProgress: {},
+    mistakes: [],
+    glossaryHistory: [],
+    customFlashcards: [],
+    totalStudySeconds: 0,
+    blindBoxRewards: [],
+    unopenedBoxes: 0
+  };
+  saveState();
+  selectModule(1);
+  updateStudyTimerUI();
+  showToast("Saved study history reset.");
+}
+
+// ============================================================================
+// 11B. POMODORO FOCUS TIMER & GHIBLI BLIND BOX REWARD ENGINE
+// ============================================================================
+const BLIND_BOX_POOL = [
+  { icon: "🧋", title: "Brown Sugar Boba Run", rarity: "Cozy Treat", desc: "Step outside for a fresh brown sugar pearl milk tea or roasted oolong latte!" },
+  { icon: "🍓", title: "Strawberry Shortcake Break", rarity: "Bakery Delight", desc: "Treat yourself to a slice of cake, warm croissant, or sweet pastry." },
+  { icon: "🍵", title: "Totoro's Matcha & Honey Toast", rarity: "Forest Rare", desc: "Brew a warm cup of ceremonial matcha or herbal tea and stretch by a sunny window." },
+  { icon: "🍙", title: "Haku's Onigiri & Snack Picnic", rarity: "Spirited Treat", desc: "Enjoy your favorite savory snack—rice balls, warm ramen, or crispy dumplings." },
+  { icon: "🛁", title: "Bathhouse Herbal Soak", rarity: "Cozy Ritual", desc: "Take a relaxing warm shower or wash your face with your favorite skincare." },
+  { icon: "🐈‍⬛", title: "Kiki's Bakery Coffee Break", rarity: "Delivery Reward", desc: "Grab an iced coffee or hot cocoa and listen to your favorite acoustic song." },
+  { icon: "🌿", title: "Meadow Walk & Cloud Watch", rarity: "Nature Boost", desc: "Take a 10-minute phone-free walk outdoors to breathe fresh air and rest your eyes." },
+  { icon: "✨", title: "Golden Soot-Sprite Konpeito", rarity: "Ultra Cozy", desc: "You earned a guilt-free 15-minute episode of your favorite show or cozy game!" }
+];
+
+const timerState = {
+  phase: "focus", // 'focus' | 'break'
+  running: false,
+  targetSeconds: 25 * 60,
+  remainingSeconds: 25 * 60,
+  intervalId: null
+};
+
+function formatClockMS(totalSec) {
+  const s = Math.max(0, Math.floor(totalSec));
+  const hrs = Math.floor(s / 3600);
+  const mins = Math.floor((s % 3600) / 60);
+  const secs = s % 60;
+  if (hrs > 0) {
+    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+function playTimerChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    // Gentle music-box pentatonic chime
+    [523.25, 587.33, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.07, ctx.currentTime + idx * 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.16 + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + idx * 0.16);
+      osc.stop(ctx.currentTime + idx * 0.16 + 0.55);
+    });
+  } catch (e) {
+    // Silent fallback
+  }
+}
+
+function updateStudyTimerUI() {
+  const dispEl = document.getElementById("studyTimerDisplay");
+  const modeLbl = document.getElementById("studyTimerModeLabel");
+  const playBtn = document.getElementById("studyTimerPlayBtn");
+  const popStartBtn = document.getElementById("popoverTimerStartBtn");
+  const dotEl = document.getElementById("studyTimerStatusDot");
+  const totalEl = document.getElementById("totalLoggedStudyDisplay");
+  if (!dispEl) return;
+
+  if (timerState.phase === "focus") {
+    modeLbl.textContent = "POMODORO";
+    modeLbl.className = "text-[10px] uppercase tracking-wider text-[#4A7C59] font-semibold";
+  } else {
+    modeLbl.textContent = "COZY BREAK";
+    modeLbl.className = "text-[10px] uppercase tracking-wider text-[#5C8EAD] font-semibold";
+  }
+  dispEl.textContent = formatClockMS(timerState.remainingSeconds);
+
+  if (timerState.running) {
+    playBtn.textContent = "❚❚";
+    popStartBtn.textContent = "Pause Timer";
+    dotEl.className = "w-1.5 h-1.5 rounded-full bg-[#4A7C59] animate-pulse";
+  } else {
+    playBtn.textContent = "▶";
+    popStartBtn.textContent = timerState.phase === "focus" ? "Start Focus" : "Start Break";
+    dotEl.className = "w-1.5 h-1.5 rounded-full bg-[#A89E8A]";
+  }
+
+  const totSec = appState.totalStudySeconds || 0;
+  const totHrs = Math.floor(totSec / 3600);
+  const totMins = Math.floor((totSec % 3600) / 60);
+  if (totalEl) totalEl.textContent = `${totHrs}h ${String(totMins).padStart(2, "0")}m`;
+}
+
+function handlePomodoroComplete() {
+  toggleStudyTimer(false);
+  playTimerChime();
+
+  if (timerState.phase === "focus") {
+    appState.unopenedBoxes = (appState.unopenedBoxes || 0) + 1;
+    saveState();
+    timerState.remainingSeconds = timerState.targetSeconds;
+    updateStudyTimerUI();
+    openBlindBoxShelf(true);
+  } else {
+    showToast("🍵 Cozy break finished! Ready for your next focus session.");
+    setTimerPhase("focus");
+  }
+}
+
+function toggleStudyTimer(forceRun) {
+  const shouldRun = typeof forceRun === "boolean" ? forceRun : !timerState.running;
+  if (shouldRun === timerState.running) return;
+
+  timerState.running = shouldRun;
+  if (timerState.running) {
+    if (timerState.remainingSeconds <= 0) {
+      timerState.remainingSeconds = timerState.targetSeconds;
+    }
+    clearInterval(timerState.intervalId);
+    timerState.intervalId = setInterval(() => {
+      if (timerState.phase === "focus") {
+        appState.totalStudySeconds = (appState.totalStudySeconds || 0) + 1;
+        if (appState.totalStudySeconds % 15 === 0) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+        }
+      }
+
+      timerState.remainingSeconds = Math.max(0, timerState.remainingSeconds - 1);
+      updateStudyTimerUI();
+
+      if (timerState.remainingSeconds === 0) {
+        handlePomodoroComplete();
+      }
+    }, 1000);
+  } else {
+    clearInterval(timerState.intervalId);
+    saveState();
+  }
+  updateStudyTimerUI();
+}
+
+function resetStudyTimer() {
+  toggleStudyTimer(false);
+  timerState.remainingSeconds = timerState.targetSeconds;
+  updateStudyTimerUI();
+  showToast("Pomodoro timer reset.");
+}
+
+function setTimerPhase(phase) {
+  toggleStudyTimer(false);
+  timerState.phase = phase;
+  const focusBtn = document.getElementById("timerPhaseBtn-focus");
+  const breakBtn = document.getElementById("timerPhaseBtn-break");
+  const presetPanel = document.getElementById("countdownPresetPanel");
+
+  if (phase === "focus") {
+    focusBtn.className = "py-1.5 rounded-lg text-[11px] font-semibold bg-[#4A7C59] text-[#FFFDF8] transition";
+    breakBtn.className = "py-1.5 rounded-lg text-[11px] font-semibold text-[#5C6454] hover:text-[#2F362B] transition";
+    presetPanel.classList.remove("hidden");
+    timerState.targetSeconds = 25 * 60;
+    timerState.remainingSeconds = 25 * 60;
+  } else {
+    breakBtn.className = "py-1.5 rounded-lg text-[11px] font-semibold bg-[#5C8EAD] text-[#FFFDF8] transition";
+    focusBtn.className = "py-1.5 rounded-lg text-[11px] font-semibold text-[#5C6454] hover:text-[#2F362B] transition";
+    presetPanel.classList.add("hidden");
+    timerState.targetSeconds = 5 * 60;
+    timerState.remainingSeconds = 5 * 60;
+  }
+  updateStudyTimerUI();
+}
+
+function setPomodoroTarget(minutes) {
+  toggleStudyTimer(false);
+  timerState.phase = "focus";
+  setTimerPhase("focus");
+  timerState.targetSeconds = minutes * 60;
+  timerState.remainingSeconds = minutes * 60;
+  updateStudyTimerUI();
+  toggleStudyTimer(true);
+  toggleTimerPopover(false);
+  showToast(`🌱 Started ${minutes}-minute Pomodoro! Finish to unlock a Blind Box.`);
+}
+
+function applyCustomCountdown() {
+  const val = parseInt(document.getElementById("customTimerMinutes").value, 10);
+  if (!val || val < 1 || val > 180) {
+    showToast("Enter a target between 1 and 180 minutes.");
+    return;
+  }
+  setPomodoroTarget(val);
+}
+
+function toggleTimerPopover(forceOpen) {
+  const pop = document.getElementById("studyTimerPopover");
+  if (!pop) return;
+  if (forceOpen === true) pop.classList.remove("hidden");
+  else if (forceOpen === false) pop.classList.add("hidden");
+  else pop.classList.toggle("hidden");
+  updateStudyTimerUI();
+}
+
+function openBlindBoxShelf(justEarned = false) {
+  toggleTimerPopover(false);
+  const modal = document.getElementById("blindBoxModal");
+  modal.classList.remove("hidden");
+
+  const unboxStage = document.getElementById("blindBoxUnboxStage");
+  const hasUnopened = (appState.unopenedBoxes || 0) > 0 || justEarned;
+
+  if (hasUnopened) {
+    unboxStage.classList.remove("hidden");
+    document.getElementById("blindBoxParcelVisual").textContent = "🎁";
+    document.getElementById("blindBoxPromptText").classList.remove("hidden");
+    document.getElementById("blindBoxRevealedCard").classList.add("hidden");
+    document.getElementById("unboxNowBtn").classList.remove("hidden");
+    document.getElementById("startBreakAfterUnboxBtn").classList.add("hidden");
+  } else {
+    unboxStage.classList.add("hidden");
+  }
+
+  renderBlindBoxHistory();
+}
+
+function revealBlindBoxReward() {
+  if ((appState.unopenedBoxes || 0) <= 0) return;
+  appState.unopenedBoxes -= 1;
+
+  const pick = BLIND_BOX_POOL[Math.floor(Math.random() * BLIND_BOX_POOL.length)];
+  const earnedItem = {
+    ...pick,
+    earnedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+  };
+  if (!Array.isArray(appState.blindBoxRewards)) appState.blindBoxRewards = [];
+  appState.blindBoxRewards.unshift(earnedItem);
+  saveState();
+
+  playTimerChime();
+  document.getElementById("blindBoxParcelVisual").textContent = pick.icon;
+  document.getElementById("blindBoxPromptText").classList.add("hidden");
+  document.getElementById("revealedRewardRarity").textContent = pick.rarity;
+  document.getElementById("revealedRewardIcon").textContent = pick.icon;
+  document.getElementById("revealedRewardTitle").textContent = pick.title;
+  document.getElementById("revealedRewardDesc").textContent = pick.desc;
+  document.getElementById("blindBoxRevealedCard").classList.remove("hidden");
+
+  const unboxBtn = document.getElementById("unboxNowBtn");
+  if ((appState.unopenedBoxes || 0) > 0) {
+    unboxBtn.textContent = `✨ Unbox Next (${appState.unopenedBoxes} left)`;
+  } else {
+    unboxBtn.classList.add("hidden");
+  }
+  document.getElementById("startBreakAfterUnboxBtn").classList.remove("hidden");
+  renderBlindBoxHistory();
+}
+
+function startCozyBreakFromModal() {
+  closeBlindBoxModal();
+  setTimerPhase("break");
+  toggleStudyTimer(true);
+  showToast("🍵 Enjoy your 5-minute cozy break!");
+}
+
+function renderBlindBoxHistory() {
+  const grid = document.getElementById("blindBoxHistoryGrid");
+  const counter = document.getElementById("shelfTotalCounter");
+  const list = appState.blindBoxRewards || [];
+  if (counter) counter.textContent = `${list.length} Collected`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="col-span-2 text-center py-6 text-xs text-[#666E5E] bg-[#F8F3E8] rounded-2xl border border-[#DFD4BE]">Your shelf is empty right now. Complete a Pomodoro focus session to unbox your first treat!</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(item => `
+    <div class="p-3 rounded-2xl bg-[#F8F3E8] border border-[#DFD4BE] flex items-start gap-3">
+      <div class="text-2xl shrink-0">${item.icon}</div>
+      <div class="min-w-0">
+        <div class="text-[10px] font-semibold uppercase text-[#4A7C59]">${item.rarity} • ${item.earnedAt}</div>
+        <div class="text-xs font-bold text-[#2F362B] truncate">${item.title}</div>
+        <div class="text-[11px] text-[#5C6454] line-clamp-2 mt-0.5">${item.desc}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function closeBlindBoxModal() {
+  document.getElementById("blindBoxModal")?.classList.add("hidden");
+}
+
+document.addEventListener("click", (e) => {
+  const wrapper = document.getElementById("studyTimerWrapper");
+  const pop = document.getElementById("studyTimerPopover");
+  if (wrapper && pop && !pop.classList.contains("hidden") && !wrapper.contains(e.target)) {
+    pop.classList.add("hidden");
+  }
+});
+
+// ============================================================================
+// 12. HIGHLIGHT-TO-EXPLAIN FINANCE JARGON & CONCEPT LOOKUP ENGINE
+// ============================================================================
+const FIN3080_GLOSSARY = [
+  { keys: ["net working capital", "nwc", "change in nwc", "δnwc"], term: "Net Working Capital (NWC)", plain: "Short-term liquidity cushion equal to Current Assets minus Current Liabilities (cash, inventory, and receivables minus short-term bills due within a year).", analogy: "Think of NWC as the cash buffer sitting in your checking account to cover next month's rent and groceries without selling your car.", trap: "An INCREASE in NWC is a cash OUTFLOW (−ΔNWC in CFFA) because cash gets tied up in extra inventory or unpaid customer receivables." },
+  { keys: ["operating cash flow", "ocf"], term: "Operating Cash Flow (OCF)", plain: "The actual cash generated by a company's day-to-day business operations before paying lenders or buying new equipment: OCF = EBIT + Depreciation − Taxes.", analogy: "Like checking how much cash your lemonade stand actually puts in the register after paying for lemons and taxes, ignoring non-cash wear-and-tear.", trap: "NEVER subtract Interest Expense in OCF! Interest belongs in Cash Flow to Creditors (financing), not operations." },
+  { keys: ["cash flow from assets", "cffa", "free cash flow"], term: "Cash Flow from Assets (CFFA)", plain: "Total cash generated by the firm's operating assets that is available to distribute to bondholders and stockholders: CFFA = OCF − Net Capital Spending − ΔNWC.", analogy: "The true 'free cash' left over after running the business, replacing worn machines, and funding day-to-day working capital.", trap: "Accounting identity check: CFFA MUST always equal Cash Flow to Creditors + Cash Flow to Stockholders." },
+  { keys: ["net capital spending", "ncs", "capex"], term: "Net Capital Spending (NCS)", plain: "Net cash spent on acquiring fixed assets (property, plant, equipment) during the period: Ending Net Fixed Assets − Beginning Net Fixed Assets + Depreciation.", analogy: "If your delivery van fleet's book value grew by $100k after $30k of depreciation wear-and-tear, you actually wrote checks for $130k of vans.", trap: "Forgetting to add back Depreciation understates true capital expenditures." },
+  { keys: ["ebit", "operating income"], term: "EBIT (Earnings Before Interest & Taxes)", plain: "Operating profit earned from core business operations before deducting interest paid to lenders and corporate income taxes.", analogy: "How profitable the store itself is before deciding whether it was funded with a bank loan or owner savings.", trap: "EBIT is an accounting profit figure, NOT cash flow, because non-cash Depreciation has been subtracted." },
+  { keys: ["depreciation", "tax shield", "depreciation tax shield"], term: "Depreciation & Tax Shield", plain: "A non-cash accounting expense that spreads the cost of a long-term asset over its useful life. Because it lowers taxable income, it saves real tax dollars equal to Depreciation × Tax Rate.", analogy: "No cash leaves your wallet when a machine ages on paper, yet the IRS lets you deduct that wear-and-tear to shrink your tax bill.", trap: "Add back the full Depreciation to EBIT in OCF (or use OCF = (Sales − Costs)(1 − T) + Dep × T)." },
+  { keys: ["dupont", "dupont identity"], term: "DuPont Identity", plain: "A decomposition of Return on Equity (ROE) into three operational and financial drivers: Profit Margin × Total Asset Turnover × Equity Multiplier.", analogy: "Breaks a car's top speed into engine efficiency (Profit Margin), aerodynamics (Asset Turnover), and turbo boost/nitrous (Leverage).", trap: "High ROE driven purely by a huge Equity Multiplier signals heavy debt risk rather than operational strength." },
+  { keys: ["equity multiplier", "em"], term: "Equity Multiplier (Total Assets / Total Equity)", plain: "A financial leverage ratio measuring how many dollars of assets the firm controls for every $1 of shareholder equity. Equals 1 + Debt-to-Equity.", analogy: "Buying a $100,000 house with $20,000 down and an $80,000 mortgage gives an Equity Multiplier of 5x ($100k / $20k).", trap: "Convert Debt-to-Equity (D/E) to Equity Multiplier via EM = 1 + D/E before plugging into DuPont." },
+  { keys: ["quick ratio", "acid-test", "acid test"], term: "Quick (Acid-Test) Ratio", plain: "A strict short-term liquidity test measuring whether cash, marketable securities, and receivables alone can pay Current Liabilities: (Current Assets − Inventory) / Current Liabilities.", analogy: "Can you pay bills due this week using only cash in your pocket and Venmo IOUs, without having to hold a garage sale for your inventory?", trap: "Excludes Inventory because inventory is the slowest current asset to convert into cash." },
+  { keys: ["ordinary annuity", "annuity"], term: "Ordinary Annuity", plain: "A finite stream of equal cash flows occurring at the END of each period for t periods (e.g., standard auto loans, mortgages, and bond coupons).", analogy: "Getting paid a fixed $1,000 paycheck at the end of every month for 3 years.", trap: "Standard TVM annuity formulas assume END-of-period payments starting at t = 1." },
+  { keys: ["annuity due"], term: "Annuity Due", plain: "A finite stream of equal cash flows occurring at the BEGINNING of each period (starting immediately at t = 0). Worth (1 + r) times an ordinary annuity.", analogy: "Apartment rent or insurance premiums—you pay upfront on the 1st of the month before living there.", trap: "Multiply Ordinary Annuity PV or FV by (1 + r) to convert to an Annuity Due." },
+  { keys: ["perpetuity", "delayed perpetuity"], term: "Perpetuity & Delayed Perpetuity", plain: "An infinite stream of identical cash flows paid forever: PV = C / r, which anchors ONE period before the first payment.", analogy: "A university endowment scholarship that pays out $5,000 every single year forever from the interest on a permanent fund.", trap: "If the first payment starts at Year t, discount C / r back by (t − 1) years, NEVER t years!" },
+  { keys: ["apr", "ear", "effective annual rate"], term: "APR vs. Effective Annual Rate (EAR)", plain: "APR is the simple quoted nominal rate; EAR = (1 + APR / m)^m − 1 is the true annualized rate including intra-year compounding.", analogy: "EAR is the true apples-to-apples unit price tag on any loan or savings account.", trap: "Never use APR directly to compare loans with different compounding frequencies; convert to EAR." },
+  { keys: ["yield to maturity", "ytm"], term: "Yield to Maturity (YTM)", plain: "The total annualized compound return an investor earns if they buy a bond at its current market price and hold it until maturity.", analogy: "A bond's true internal rate of return combining both coupon checks and any gain/loss to $1,000 par.", trap: "For semiannual bonds, BA-II Plus solves for the 6-month yield—you MUST multiply by 2 to state annual YTM." },
+  { keys: ["dividend discount model", "ddm", "gordon growth"], term: "Dividend Discount Model (DDM)", plain: "Values a stock as the present value of all expected future dividends: P0 = D1 / (r − g) under constant perpetual growth.", analogy: "A stock is worth the sum of all future cash checks it will ever mail to shareholders, discounted back to today.", trap: "Always use next year's dividend D1 = D0 × (1 + g) in the numerator, and ensure r > g." },
+  { keys: ["net present value", "npv"], term: "Net Present Value (NPV)", plain: "The difference between the present value of a project's future cash inflows and its initial upfront cost: NPV = −CF0 + Σ CFt / (1 + r)^t.", analogy: "If a machine costs $100k today and produces future cash flows worth $125k in today's dollars, buying it instantly creates +$25k of wealth.", trap: "Accept all independent projects with NPV > 0, and always pick higher NPV for mutually exclusive projects." },
+  { keys: ["internal rate of return", "irr"], term: "Internal Rate of Return (IRR)", plain: "The exact discount rate that makes a project's Net Present Value equal to zero (NPV = 0).", analogy: "The break-even interest rate—the maximum cost of capital the project can survive without losing value.", trap: "IRR fails when comparing mutually exclusive projects of different scale/timing, or when cash flows flip signs multiple times." },
+  { keys: ["capm", "security market line", "sml", "beta", "alpha"], term: "CAPM, Beta & Security Market Line", plain: "Equilibrium pricing equation linking required return to systematic risk: E(Ri) = Rf + βi × [E(Rm) − Rf].", analogy: "Start with the risk-free Treasury rate and add a toll proportional to market risk (Beta).", trap: "Alpha > 0 means the stock plots ABOVE the SML and is UNDERPRICED (buy opportunity)." }
+];
+
+let currentExplainerData = null;
+let lastSelectedRangeRect = null;
+
+function getSurroundingContext(selection) {
+  try {
+    if (!selection || selection.rangeCount === 0) return "";
+    const node = selection.anchorNode;
+    const containerEl = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+    const block = containerEl?.closest("p, li, div.p-4, div.p-5, section, td") || containerEl;
+    const fullText = (block?.innerText || "").replace(/\s+/g, " ").trim();
+    return fullText.slice(0, 320);
+  } catch (e) {
+    return "";
+  }
+}
+
+function handleTextSelectionEvent(e) {
+  if (e && (e.target.closest("#selectionExplainPill") || e.target.closest("#jargonExplainerCard"))) {
+    return;
+  }
+
+  setTimeout(() => {
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === "INPUT" || activeTag === "TEXTAREA") {
+      hideSelectionPill();
+      return;
+    }
+
+    const sel = window.getSelection();
+    const rawText = (sel ? sel.toString() : "").replace(/\s+/g, " ").trim();
+
+    if (!rawText || rawText.length < 2 || rawText.length > 140) {
+      hideSelectionPill();
+      return;
+    }
+
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) {
+      hideSelectionPill();
+      return;
+    }
+
+    lastSelectedRangeRect = rect;
+    const contextText = getSurroundingContext(sel);
+    currentExplainerData = {
+      term: rawText,
+      context: contextText,
+      moduleId: appState.activeModuleId,
+      followUps: []
+    };
+
+    const pill = document.getElementById("selectionExplainPill");
+    document.getElementById("selectionPillPreview").textContent =
+      rawText.length > 24 ? rawText.slice(0, 22) + "…" : rawText;
+
+    pill.classList.remove("hidden");
+    const pillRect = pill.getBoundingClientRect();
+
+    let top = rect.top - pillRect.height - 8;
+    if (top < 12) top = rect.bottom + 8;
+
+    let left = rect.left + rect.width / 2 - pillRect.width / 2;
+    left = Math.max(12, Math.min(window.innerWidth - pillRect.width - 12, left));
+
+    pill.style.top = `${top}px`;
+    pill.style.left = `${left}px`;
+  }, 15);
+}
+
+function hideSelectionPill() {
+  document.getElementById("selectionExplainPill")?.classList.add("hidden");
+}
+
+function lookupLocalGlossary(term, context) {
+  const norm = term.toLowerCase().trim();
+  const ctxNorm = (context || "").toLowerCase();
+
+  let match = FIN3080_GLOSSARY.find(entry =>
+    entry.keys.some(k => norm === k || norm.includes(k) || (norm.length >= 3 && k.includes(norm)))
+  );
+
+  if (!match && ctxNorm) {
+    match = FIN3080_GLOSSARY.find(entry =>
+      entry.keys.some(k => ctxNorm.includes(k) && norm.split(" ").some(w => w.length >= 4 && k.includes(w)))
+    );
+  }
+  return match || null;
+}
+
+async function triggerExplainSelection() {
+  if (!currentExplainerData || !currentExplainerData.term) return;
+  hideSelectionPill();
+
+  const { term, context, moduleId } = currentExplainerData;
+  const mod = MODULES.find(m => m.id === moduleId) || MODULES[0];
+
+  const card = document.getElementById("jargonExplainerCard");
+  card.classList.remove("hidden");
+
+  const cardWidth = Math.min(448, window.innerWidth * 0.92);
+  let left = lastSelectedRangeRect
+    ? lastSelectedRangeRect.left + lastSelectedRangeRect.width / 2 - cardWidth / 2
+    : window.innerWidth / 2 - cardWidth / 2;
+  left = Math.max(14, Math.min(window.innerWidth - cardWidth - 14, left));
+
+  let top = lastSelectedRangeRect ? lastSelectedRangeRect.bottom + 10 : 96;
+  if (top + 380 > window.innerHeight && lastSelectedRangeRect) {
+    top = Math.max(14, lastSelectedRangeRect.top - 390);
+  }
+  top = Math.max(14, Math.min(window.innerHeight - 360, top));
+
+  card.style.left = `${left}px`;
+  card.style.top = `${top}px`;
+
+  document.getElementById("explainerTermTitle").textContent = term;
+  document.getElementById("explainerContextPreview").textContent = context ? `Context: "${context}"` : `Module: ${mod.code} — ${mod.title}`;
+  document.getElementById("explainerFollowUpThread").innerHTML = "";
+  document.getElementById("explainerFollowUpThread").classList.add("hidden");
+  document.getElementById("explainerFollowUpInput").value = "";
+
+  const localHit = lookupLocalGlossary(term, context);
+  if (localHit) {
+    document.getElementById("explainerSourceTag").textContent = "INSTANT + AI";
+    document.getElementById("explainerPlainMeaning").textContent = localHit.plain;
+    document.getElementById("explainerInContext").textContent = `In ${mod.code} (${mod.title}), "${localHit.term}" is directly applied in the highlighted passage to evaluate cash flows, pricing, or risk-return trade-offs.`;
+    document.getElementById("explainerAnalogy").textContent = localHit.analogy;
+    document.getElementById("explainerExamTip").textContent = localHit.trap;
+
+    currentExplainerData.resolved = {
+      term: localHit.term,
+      plain: localHit.plain,
+      inContext: document.getElementById("explainerInContext").textContent,
+      analogy: localHit.analogy,
+      examTip: localHit.trap
+    };
+  } else {
+    document.getElementById("explainerSourceTag").textContent = "AI CONTEXT";
+    document.getElementById("explainerPlainMeaning").textContent = `Decoding "${term}" within ${mod.code} (${mod.title})...`;
+    document.getElementById("explainerInContext").textContent = "Analyzing the surrounding sentence and formula context...";
+    document.getElementById("explainerAnalogy").textContent = "Generating plain-English intuition...";
+    document.getElementById("explainerExamTip").textContent = mod.traps[0] || "Verify units, timing, and sign conventions.";
+  }
+
+  const spinner = document.getElementById("explainerAiSpinner");
+  spinner.classList.remove("hidden");
+
+  try {
+    const aiResult = await fetchGeminiJargonExplanation(term, context, mod, localHit);
+    if (aiResult && currentExplainerData && currentExplainerData.term === term) {
+      document.getElementById("explainerPlainMeaning").textContent = aiResult.plainMeaning;
+      document.getElementById("explainerInContext").textContent = aiResult.inContext;
+      document.getElementById("explainerAnalogy").textContent = aiResult.analogy;
+      document.getElementById("explainerExamTip").textContent = aiResult.examTip;
+
+      currentExplainerData.resolved = {
+        term: localHit ? localHit.term : term,
+        plain: aiResult.plainMeaning,
+        inContext: aiResult.inContext,
+        analogy: aiResult.analogy,
+        examTip: aiResult.examTip
+      };
+      recordGlossaryEntry(currentExplainerData.resolved, mod.code);
+    }
+  } catch (err) {
+    if (localHit) {
+      recordGlossaryEntry(currentExplainerData.resolved, mod.code);
+    } else {
+      const fallbackObj = {
+        term,
+        plain: `"${term}" is a core financial concept used in ${mod.code} (${mod.title}) to analyze valuation, cash flow timing, or risk-adjusted return.`,
+        inContext: context ? `Within "${context.slice(0, 140)}...", it governs how inputs map into the module's valuation identity.` : `Applied in ${mod.title}.`,
+        analogy: "Think of it as a standardized lens for comparing dollars across different points in time and risk levels.",
+        examTip: mod.traps[0] || "Check compounding frequency and cash-flow sign conventions."
+      };
+      document.getElementById("explainerPlainMeaning").textContent = fallbackObj.plain;
+      document.getElementById("explainerInContext").textContent = fallbackObj.inContext;
+      document.getElementById("explainerAnalogy").textContent = fallbackObj.analogy;
+      document.getElementById("explainerExamTip").textContent = fallbackObj.examTip;
+      currentExplainerData.resolved = fallbackObj;
+      recordGlossaryEntry(fallbackObj, mod.code);
+    }
+  } finally {
+    spinner.classList.add("hidden");
+  }
+}
+
+async function fetchGeminiJargonExplanation(term, context, mod, localHit) {
+  const apiKey = "";
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+  const systemInstruction = `You are Professor Albert Choi's clear, concise FIN 3080 (Business Finance) tutor at the University of Cincinnati.
+A student highlighted a phrase while studying. Explain it in crisp, jargon-free plain English tailored specifically to FIN 3080. Keep every field concise (1-3 sentences max).`;
+
+  const userQuery = `Highlighted Term/Phrase: "${term}"
+Active Module: ${mod.code} — ${mod.title}
+Surrounding Context: "${context || 'None'}"
+${localHit ? `Reference Definition: ${localHit.plain}` : ""}
+
+Provide:
+1. plainMeaning: Clear plain-English meaning with zero textbook fluff.
+2. inContext: How this exact term functions inside the surrounding sentence/formula/problem.
+3. analogy: A memorable 1-2 sentence everyday intuition or analogy.
+4. examTip: A specific FIN 3080 / Prof. Choi exam tip or common trap.`;
+
+  const payload = {
+    contents: [{ parts: [{ text: userQuery }] }],
+    systemInstruction: { parts: [{ text: systemInstruction }] },
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseSchema: {
+        type: "OBJECT",
+        properties: {
+          plainMeaning: { type: "STRING" },
+          inContext: { type: "STRING" },
+          analogy: { type: "STRING" },
+          examTip: { type: "STRING" }
+        },
+        required: ["plainMeaning", "inContext", "analogy", "examTip"]
+      }
+    }
+  };
+
+  let delay = 800;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const rawJson = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (rawJson) return JSON.parse(rawJson);
+    }
+    await new Promise(r => setTimeout(r, delay));
+    delay *= 2;
+  }
+  throw new Error("Gemini Jargon lookup fallback");
+}
+
+async function askExplainerFollowUp() {
+  const input = document.getElementById("explainerFollowUpInput");
+  const q = input.value.trim();
+  if (!q || !currentExplainerData) return;
+
+  const btn = document.getElementById("explainerFollowUpBtn");
+  const thread = document.getElementById("explainerFollowUpThread");
+  thread.classList.remove("hidden");
+
+  thread.innerHTML += `<div class="p-2 rounded-xl bg-[#F2EAD9] text-[#2F362B] font-semibold text-[11px]">You: ${q}</div>`;
+  input.value = "";
+  btn.disabled = true;
+  btn.textContent = "...";
+
+  const mod = MODULES.find(m => m.id === currentExplainerData.moduleId) || MODULES[0];
+  let reply = "";
+
+  try {
+    const apiKey = "";
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    const payload = {
+      contents: [{
+        parts: [{
+          text: `FIN 3080 (${mod.code}: ${mod.title}). Term: "${currentExplainerData.term}". Context: "${currentExplainerData.context}". Student follow-up question: "${q}". Answer in 2-3 clear, concrete sentences (include tiny numbers if asked for an example).`
+        }]
+      }]
+    };
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      const data = await res.json();
+      reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+    }
+  } catch (e) {
+    reply = "";
+  }
+
+  if (!reply) {
+    reply = `In ${mod.code}, focus on how "${currentExplainerData.term}" affects cash flow timing and discount rates—for example, changing a single period or rate compounds across the entire valuation formula.`;
+  }
+
+  thread.innerHTML += `<div class="p-2.5 rounded-xl bg-[#EBF2E8] border border-[#C3D6BC] text-[#2F362B] text-[11px]"><strong class="text-[#335C41]">Tutor:</strong> ${reply}</div>`;
+  thread.scrollTop = thread.scrollHeight;
+  btn.disabled = false;
+  btn.textContent = "Ask";
+}
+
+function recordGlossaryEntry(resolvedObj, moduleCode) {
+  if (!resolvedObj || !resolvedObj.term) return;
+  if (!appState.glossaryHistory) appState.glossaryHistory = [];
+  const existingIdx = appState.glossaryHistory.findIndex(
+    g => g.term.toLowerCase() === resolvedObj.term.toLowerCase()
+  );
+  const entry = {
+    ...resolvedObj,
+    moduleCode,
+    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  };
+  if (existingIdx >= 0) appState.glossaryHistory.splice(existingIdx, 1);
+  appState.glossaryHistory.unshift(entry);
+  if (appState.glossaryHistory.length > 50) appState.glossaryHistory.pop();
+  saveState();
+}
+
+function saveExplainedToFlashcards() {
+  if (!currentExplainerData || !currentExplainerData.resolved) {
+    showToast("Wait for the explanation to finish loading first.");
+    return;
+  }
+  const { term, plain, examTip } = currentExplainerData.resolved;
+  const modId = currentExplainerData.moduleId || appState.activeModuleId;
+  const cardId = `fc-custom-${term.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+  if (FLASHCARDS_DB.some(c => c.id === cardId)) {
+    showToast(`"${term}" is already in your SM-2 Flashcard deck.`);
+    return;
+  }
+
+  const newCard = {
+    id: cardId,
+    moduleId: modId,
+    front: `Define & explain: ${term}`,
+    back: plain,
+    trap: examTip
+  };
+  FLASHCARDS_DB.push(newCard);
+  if (!appState.customFlashcards) appState.customFlashcards = [];
+  appState.customFlashcards.push(newCard);
+  saveState();
+  if (appState.activeMode === "flashcards") initFlashcardQueue();
+  showToast(`Saved "${term}" to SM-2 Flashcards.`);
+}
+
+function closeJargonExplainer() {
+  document.getElementById("jargonExplainerCard")?.classList.add("hidden");
+  hideSelectionPill();
+}
+
+function openGlossaryModal() {
+  closeJargonExplainer();
+  const modal = document.getElementById("glossaryModal");
+  modal.classList.remove("hidden");
+  const list = document.getElementById("glossaryHistoryList");
+  const items = appState.glossaryHistory || [];
+
+  if (!items.length) {
+    list.innerHTML = `<div class="text-center py-8 text-xs text-[#666E5E]">No terms decoded yet. Highlight any finance term or formula anywhere in the app and click <strong>"🌿 Explain"</strong>.</div>`;
+    return;
+  }
+
+  list.innerHTML = items.map(item => `
+    <div class="p-3.5 rounded-xl bg-[#F8F3E8] border border-[#DFD4BE] space-y-1.5">
+      <div class="flex items-center justify-between text-[11px] font-mono">
+        <span class="text-[#335C41] font-bold">${item.moduleCode || 'FIN 3080'} • ${item.term}</span>
+        <span class="text-[#666E5E]">${item.timestamp || ''}</span>
+      </div>
+      <p class="text-xs font-semibold text-[#2F362B]">${item.plain}</p>
+      <p class="text-[11px] text-[#4D5645]"><strong class="text-[#2F362B]">Intuition:</strong> ${item.analogy}</p>
+      <p class="text-[11px] text-[#A84D32]"><strong>Exam Tip:</strong> ${item.examTip}</p>
+    </div>
+  `).join("");
+}
+
+function closeGlossaryModal() {
+  document.getElementById("glossaryModal")?.classList.add("hidden");
+}
+
+function clearGlossaryHistory() {
+  appState.glossaryHistory = [];
+  saveState();
+  openGlossaryModal();
+}
+
+// Mouse & Keyboard listeners for Highlight-to-Explain
+document.addEventListener("mouseup", handleTextSelectionEvent);
+document.addEventListener("keyup", (e) => {
+  if (e.key === "Escape") {
+    closeJargonExplainer();
+    closeGlossaryModal();
+    closeBlindBoxModal();
+    return;
+  }
+  if ((e.key === "e" || e.key === "E") && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+    const pill = document.getElementById("selectionExplainPill");
+    if (pill && !pill.classList.contains("hidden")) {
+      e.preventDefault();
+      triggerExplainSelection();
+      return;
+    }
+  }
+  if (e.shiftKey) {
+    handleTextSelectionEvent(e);
+  }
+});
+
+// Keyboard shortcuts for Flashcards
+document.addEventListener("keydown", (e) => {
+  if (appState.activeMode !== "flashcards") return;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  const explainerOpen = !document.getElementById("jargonExplainerCard")?.classList.contains("hidden");
+  if (explainerOpen) return;
+
+  if (e.code === "Space") {
+    e.preventDefault();
+    flipFlashcard();
+  } else if (["1", "2", "3", "4"].includes(e.key)) {
+    rateFlashcard(Number(e.key));
+  }
+});
+
+// Mobile Sidebar Drawer Handlers
+document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+  document.getElementById("curriculumSidebar").classList.remove("-translate-x-full");
+});
+document.getElementById("closeSidebarBtn").addEventListener("click", () => {
+  document.getElementById("curriculumSidebar").classList.add("-translate-x-full");
+});
+
+// ============================================================================
+// 13. INITIALIZATION ON WINDOW LOAD
+// ============================================================================
+window.onload = function () {
+  loadState();
+  updateGlobalHud();
+  updateStudyTimerUI();
+  renderSidebarModules();
+  selectModule(appState.activeModuleId || 1);
+  switchMode(appState.activeMode || "feynman");
+  renderVisualizer();
+};
+</script>
+</body>
+</html>
